@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<title>تسعير جراحة العظام</title>
+<style>
+:root{
+  --ink:#16211f; --muted:#5d6b68; --line:#dfe6e3; --bg:#f4f7f5; --card:#ffffff;
+  --brand:#0f3d3e; --brand2:#146b63; --teal:#0d7a6f; --amber:#b45309; --amberbg:#fef3e2;
+  --red:#a52a2a; --ok:#1a7f4b; --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  padding-bottom:74px;
+}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.3}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+header.top{background:var(--brand);color:#fff;padding:14px 16px 12px}
+header.top h1{font-size:18px}
+header.top .sub{font-size:12px;opacity:.82;margin-top:3px}
+.wrap{padding:12px 12px 4px;max-width:820px;margin:0 auto}
+.banner{background:var(--amberbg);border:1px solid #f2d9b0;color:#7a4b08;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start}
+.banner b{font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+input.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;margin-bottom:10px}
+.count{font-size:12px;color:var(--muted);margin:2px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px;margin-bottom:8px}
+.card.pick{display:block;width:100%;text-align:right}
+.card.pick:active{background:#eef4f2}
+.card .name{font-weight:600;font-size:15px}
+.card .en{font-size:12px;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.b{font-size:11px;border-radius:6px;padding:2px 7px;background:#eef2f1;color:#3c4a47;border:1px solid #e3e9e7}
+.b.code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr}
+.b.warn{background:var(--amberbg);border-color:#f0d7ae;color:#8a5306}
+.b.ok{background:#e8f5ee;border-color:#cfe8da;color:#166b41}
+.b.priced{background:#e6f4ef;border-color:#c9e7db;color:#0d6b4d}
+.b.empty{background:#f7f7f6;color:#8b9490}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.tabs button{flex:1;background:none;border:0;padding:6px 2px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button .ic{font-size:17px;line-height:1}
+.tabs button.on{color:var(--brand);font-weight:700}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;padding-bottom:40px;display:none}
+.sheet.open{display:block}
+.sheet .bar{position:sticky;top:0;background:var(--brand);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;z-index:2}
+.sheet .bar button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:9px;padding:7px 11px;font-size:13px}
+.sheet .bar .t{font-size:14px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px;margin:10px 12px}
+.sec h3{font-size:13px;color:var(--brand2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.sec h3 .amt{font-size:14px;color:var(--ink);font-weight:700}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #eef1f0}
+.row:last-child{border-bottom:0}
+.row label{flex:1;font-size:13.5px;color:#33413e}
+.row .qty{display:flex;align-items:center;gap:4px}
+.row input[type=number],.row input[type=text]{width:96px;text-align:left;direction:ltr;border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fbfcfb}
+.row input.q{width:52px}
+.row .cur{font-size:11px;color:var(--muted);width:26px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 2px;font-size:15px}
+.total b{font-size:19px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-size:13.5px;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.wide{width:100%;margin-top:8px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 12px 0}
+.pill{display:inline-block;font-size:11.5px;padding:3px 8px;border-radius:999px;background:#eef2f1;color:#3c4a47}
+.src{font-size:13px;color:#33413e}
+.src h3{font-size:14px;margin:0 0 8px;color:var(--brand)}
+.src p{margin:0 0 10px}
+.src ol,.src ul{margin:0 0 10px;padding-inline-start:18px}
+.src li{margin-bottom:6px}
+.tag{font-size:11px;color:var(--muted)}
+.linkish{color:var(--teal);text-decoration:none;border-bottom:1px dotted var(--teal)}
+.dxrow{display:flex;gap:10px;align-items:flex-start}
+.dxcode{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-size:12.5px;background:#eef2f1;border-radius:7px;padding:3px 7px;color:#1d4f49;flex:0 0 auto}
+.empty-state{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 12px}
+@media print{
+  body{background:#fff;padding:0}
+  .tabs,header.top,.bar,.btnrow,#banner{display:none!important}
+  .sheet{position:static;display:block!important}
+  .sec{border:1px solid #ccc;break-inside:avoid}
+  .printonly{display:block!important}
+}
+.printonly{display:none}
+  .ledger{width:100%;border-collapse:collapse;font-size:13px}
+  .ledger td{padding:6px 4px;border-bottom:1px solid #eef1f0}
+  .ledger td.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ledger tr.z td{color:#b6bdb9}
+  .ledger tr.sub td{font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+  .ledger tr.pos td{color:#0d5c46;font-weight:700}
+  .ledger tr.neg td{color:#8f1d16;font-weight:700}
+  .profit{margin-top:9px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#f4f6f5;color:var(--muted)}
+  .profit.pos{background:#e9f5f0;color:#0d5c46;border:1px solid #bfe3d5}
+  .profit.neg{background:#fdeceb;color:#8f1d16;border:1px solid #f3c3bf}
+  .profit b{display:block;font-size:16px;margin-bottom:2px}
+  .hbox{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0;background:#fbfcfb}
+  .warn{background:#fff4e5;border:1px solid #f0d3a8;color:#7a4a10;border-radius:9px;padding:6px 8px;font-size:12px;margin:6px 0;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>تسعير جراحة العظام</h1>
+  <div class="sub">تشخيص وكود وسعر · ICD-10 و CPT · أسعار بالجنيه المصري</div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner">
+    <span>⚠️</span>
+    <div><b>التعريفة اتحمّلت من اللينك اللي بعته.</b> كل إجراء واخد درجة (بسيطة / صغرى / متوسطة / كبرى / ذات مهارة / طابع خاص / متقدمة)، وبزرار واحد تتعبأ أتعاب الجراح والتخدير والمساعد وفتح غرفة العمليات من لائحة 2026. اللي فاضل إنك تعدّل على أرقام السوق الخاص.</div>
+  </div>
+
+  <section id="tab-proc">
+    <input class="search" id="q" type="search" placeholder="دور باسم العملية أو الكود (مثال: مفصل الركبة، 27447)">
+    <div class="chips" id="regionChips"></div>
+    <div class="chips" id="typeChips"></div>
+    <div class="count" id="procCount"></div>
+    <div id="procList"></div>
+  </section>
+
+  <section id="tab-dx" hidden>
+    <input class="search" id="qd" type="search" placeholder="دور بالتشخيص أو كود ICD-10 (مثال: M17.1)">
+    <div class="count" id="dxCount"></div>
+    <div id="dxList"></div>
+  </section>
+
+  <section id="tab-set" hidden>
+    <div class="sec">
+      <h3>الحساب</h3>
+      <div class="hint">الحساب بالعكس: إنت بتدخل سعر البيع وتكلفة كل بند، والربح بيطلع هو الفرق، بالجنيه ونسبة من السعر. مفيش نسبة ربح بتتفرض من الأداة.</div>
+      <div class="row"><label>أساس العمولة الداخلية</label>
+        <select id="s-cintbase" style="border:1px solid var(--line);border-radius:9px;padding:7px;background:#fbfcfb">
+          <option value="total">الإجمالي قبل العمولات</option>
+          <option value="surgeon">أتعاب الجراح</option>
+          <option value="hosp">باكدج المستشفى</option>
+          <option value="fees">الأتعاب الطبية كلها</option>
+        </select>
+      </div>
+      <div class="row"><label>أساس العمولة الخارجية</label>
+        <select id="s-cextbase" style="border:1px solid var(--line);border-radius:9px;padding:7px;background:#fbfcfb">
+          <option value="surgeon">أتعاب الجراح</option>
+          <option value="total">الإجمالي قبل العمولات</option>
+          <option value="hosp">باكدج المستشفى</option>
+          <option value="fees">الأتعاب الطبية كلها</option>
+        </select>
+      </div>
+      <div class="hint">في خانات العمولة تقدر تكتب رقم بالجنيه، أو نسبة زي <b>5%</b> والأداة تحسبها على الأساس اللي اخترته هنا.</div>
+    </div>
+    <div class="sec">
+      <h3>البيانات</h3>
+      <div class="hint">كل اللي بتدخله بيتحفظ على الجهاز نفسه (مفيش إنترنت). اعمل نسخة احتياطية قبل ما تغيّر موبايل.</div>
+      <button class="btn wide" id="btn-export">تصدير نسخة احتياطية (JSON)</button>
+      <button class="btn wide" id="btn-import">استرجاع نسخة</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      <button class="btn wide" id="btn-reset" style="color:var(--red)">مسح كل الأسعار</button>
+      <button class="btn wide" id="btn-text">عرض نسخة احتياطية كنص</button>
+      <textarea id="backupBox" rows="6" style="display:none;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fbfcfb;direction:ltr;font-size:12px" placeholder="النسخة الاحتياطية هنا"></textarea>
+      <button class="btn wide" id="btn-restore" style="display:none">استرجاع من النص</button>
+      <div class="hint" id="storeWarn" style="display:none;color:var(--amber)"></div>
+      <div class="hint" id="saveInfo"></div>
+    </div>
+  </section>
+
+  <section id="tab-src" hidden>
+    <div class="sec src">
+      <h3>اللي في اللينك فعلاً</h3>
+      <p>الملف اللي بعته («هدية من عمو سيد كامل») فيه لوائح سنين 2021 لحد 2026، بثلاث جهات: نقابة الأطباء، المؤسسة العلاجية، ونقابة المهندسين. اختارت سنة 2026.</p>
+      <ul>
+        <li><b>نقابة المهندسين</b> عندها تحاليل وأشعة وكشف بس — مفيش أي عمليات عظام. فمش مصدر لأسعار الجراحة.</li>
+        <li><b>لائحة 2026</b> فيها التحاليل والأشعة والأسنان والكشف وإقامة وإجراءات، وجراحة (252 بند).</li>
+        <li>عمليات العظام الكبيرة مش موجودة بالاسم (تغيير مفصل، رباط صليبي…). اللائحة بتسعّر العملية بـ<b>درجة</b>: بسيطة، صغرى، متوسطة، كبرى، ذات مهارة، طابع خاص، متقدمة. وكل درجة لها رسوم فتح غرفة عمليات وأتعاب جراح وتخدير ومساعد.</li>
+      </ul>
+    </div>
+    <div class="sec src">
+      <h3>جدول الدرجات (تعريفة 2026)</h3>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse" id="tierTable"></table>
+      <div class="hint">التخدير 20% من أتعاب الجراح والمساعد 10% تقريباً — الأرقام المكتوبة هي اللي في اللائحة بالجنيه.</div>
+    </div>
+    <div class="sec src">
+      <h3>بنود إقامة وتمريض (2026)</h3>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse" id="stayTable"></table>
+      <div class="hint">الغرفة المفردة 500/ليلة، الرعاية 1000/ليلة، تمريض 50/يوم، إشراف مقيم 75/يوم، استشاري 200 للحالات الجراحية.</div>
+    </div>
+    <div class="sec src">
+      <h3>مرجع تاني: مؤسسة العلاجية 2023</h3>
+      <p>سنين 2023 — بيتحط هنا للمقارنة بس. اللائحة دي بتسعّر العملية بدرجة، وبتضيف باكدج حسب درجة الغرفة.</p>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse" id="a23pkg"></table>
+      <div class="hint">باكدج الإقامة + العملية في 2023 (جنيه).</div>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:10px" id="a23room"></table>
+      <div class="hint">إقامة الليلة في 2023 حسب درجة الغرفة.</div>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:10px" id="a23care"></table>
+      <div class="hint">الرعاية الطبية عن كل يوم إقامة في الأجنحة، حسب الدرجة (2023).</div>
+    </div>
+    <div class="sec src">
+      <h3>أسعار العيادة (من نفس اللائحة)</h3>
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse" id="clinicTable"></table>
+      <div class="hint">دي بنود عيادة العظام اللي لقيتها بالاسم في اللائحة: جبس، جبيرة، حقن، رد كسر، بذل ركبة.</div>
+    </div>
+    <div class="sec src">
+      <h3>قواعد من اللائحة تهمّك</h3>
+      <ul>
+        <li>فتح غرفة العمليات شامل غرفة الإفاقة وتمريض العمليات والتعقيم والأجهزة الأساسية.</li>
+        <li>أكتر من عملية لنفس المريض في نفس الجلسة: الأكبر بالكامل + 50% من رسوم فتح الغرفة للتانية.</li>
+        <li>المستهلكات بالمنصرف الفعلي، والمستلزمات بسعر السوق.</li>
+        <li>المستلزمات الخاصة (شرائح، مسامير، مفاصل صناعية): بفاتورة الشراء + 10% ربح للمستشفى.</li>
+      </ul>
+    </div>
+    <div class="sec src">
+      <h3>الأكواد</h3>
+      <p><b>ICD-10:</b> منظمة الصحة العالمية، ومصر بتستخدم نسخة WHO. النسخة الأمريكية (ICD-10-CM) فيها تفاصيل زيادة.</p>
+      <p><b>CPT:</b> الأرقام ملكية الجمعية الطبية الأمريكية (AMA). الوصف الرسمي محتاج ترخيص من AMA، والأوصاف هنا مكتوبة بكلامنا. ومصر ما بتحاسبش بـ CPT — بتتحاسب بالتعريفة المحلية.</p>
+      <p>الأكواد اتجمعت كمرجع واتراجع عينة منها. أي كود عليه <span class="b warn">راجع الكود</span> محتاج تأكيد من كودنج المستشفى قبل الفاتورة.</p>
+    </div>
+    <div class="sec src">
+      <h3>السوق الخاص</h3>
+      <p>اللائحة دي أسعار تعاقد، مش أسعار مستشفيات خاصة. اللي جوه الأداة من السوق:</p>
+      <ul id="mktList"></ul>
+      <p>وحط نطاقك إنت في خانة «سعرك المرجعي» جوه كل إجراء، والأداة تقارنه بسعر البيع اللي إنت دخله.</p>
+      <p><b>الحساب:</b> بتدخل سعر البيع، وكل بند بتكلفته (باكدج المستشفى، مستلزمات خارجية، تخدير، تمريض، عمولات، جراح، المستلزم). الربح = السعر ناقص مجموع البنود، وبيطلع بالجنيه ونسبة من السعر. لو طلع سالب، البطاقة بتقول خسارة بالرقم.</p>
+    </div>
+    <div class="sec src">
+      <h3>بياناتك إنت</h3>
+      <p>النسخة دي عامة: مفيهاش قوائم أسعار حد ولا أرقام داخلية. لو عندك ملف أسعار خاص بيك، استورده من تبويب «الحساب» ← استرجاع نسخة (ملف JSON) أو الصق النسخة كنص. البيانات بتتحفظ على جهازك لوحده، ومش بتتبعت لأي حد ولا بتظهر لحد تاني.</p>
+    </div>
+    <div class="sec src">
+      <h3>الملف</h3>
+      <p>نسخة 1.0-public — اتبنت 2026-12-07. شغالة أوفلاين على الموبايل من غير نت، والبيانات بتتحفظ على الجهاز.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="proc" class="on"><span class="ic">🦴</span>الإجراءات</button>
+  <button data-tab="dx"><span class="ic">📋</span>التشخيصات</button>
+  <button data-tab="set"><span class="ic">⚙️</span>الحساب</button>
+  <button data-tab="src"><span class="ic">ℹ️</span>المصادر</button>
+</nav>
+
+<div class="sheet" id="detail"></div>
+
+<script>
+const DATA = {"meta":{"title":"أداة تسعير جراحة العظام","version":"1.0-public","built":"2026-12-07","currency":"EGP","note":"الأسعار فاضية لحد ما تتحط. الأكواد مرجعية."},"regions":[{"id":"knee","n":"الركبة"},{"id":"hip","n":"الحوض والفخذ"},{"id":"shoulder","n":"الكتف"},{"id":"elbow","n":"الكوع"},{"id":"hand","n":"الرسغ واليد"},{"id":"foot","n":"القدم والكاحل"},{"id":"spine","n":"العمود الفقري"},{"id":"paed","n":"أطفال"},{"id":"clinic","n":"عيادة وحقن"},{"id":"misc","n":"أورام والتهاب وبتر"}],"types":[{"id":"major","n":"كبرى"},{"id":"mid","n":"متوسطة"},{"id":"minor","n":"صغرى"},{"id":"scope","n":"منظار"},{"id":"fx","n":"كسور"},{"id":"inj","n":"حقن وعيادة"}],"components":[{"k":"hosp","n":"باكدج المستشفى","sub":[{"k":"pkg","n":"باكدج المستشفى (إجمالي)"},{"k":"room","n":"إقامة (سعر الليلة)","q":"nights","qn":"عدد الليالي"},{"k":"or","n":"فتح غرفة العمليات (سعر الساعة)","q":"hours","qn":"عدد الساعات"},{"k":"drugs","n":"أدوية"},{"k":"cons","n":"مستهلكات"},{"k":"supp","n":"مستلزمات المستشفى"}]},{"k":"surgeon","n":"أتعاب الجراح"},{"k":"assist","n":"أتعاب المساعد"},{"k":"anes","n":"التخدير"},{"k":"nurse","n":"التمريض"},{"k":"implant","n":"المستلزم الرئيسي"},{"k":"cint","n":"عمولات داخلية"},{"k":"cext","n":"عمولات خارجية"}],"procedures":[{"id":"k-tka","r":"knee","t":"major","n":"تغيير مفصل الركبة الكامل","e":"Total knee arthroplasty","c":["27447"],"im":2,"d":["M17.0","M17.1"],"tier":"special","mkt":[{"a":"100,000","b":"260,000","y":2026,"t":"ad","u":"https://orthomisr.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9/","s":"orthomisr — صفحة طبيب (نوفمبر 2026)"},{"a":"130,000","b":"260,000","y":2026,"t":"ad","u":"https://drziadkhaled.com/blog/knee-replacement-surgery-price","s":"د. زياد خالد — صفحة طبيب (2026)، شامل المفصل والأتعاب"},{"a":"120,000","b":"220,000","y":2026,"t":"ad","u":"https://boneclinic-egypt.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/","s":"Bone Clinic — صفحة عيادة (2026)"},{"a":"30000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/1824","s":"باكدج operazi — غير شامل المفصل الصناعي ولا المستهلكات والأدوية، إقامة ليلة، التخدير شامل","n":1},{"a":"45000","b":"70000","y":"2026","t":"ad","u":"https://dramrnagy.com/%D8%A7%D9%81%D8%B6%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%85%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D9%83%D8%A8%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"استبدال الركبة الكلي — مدى منشور في صفحة د. عمرو ناجي","n":1}]},{"id":"k-uka","r":"knee","t":"major","n":"تغيير نصف مفصل الركبة (كومبارتمنت واحد)","e":"Unicompartmental knee arthroplasty","c":["27446"],"im":2,"d":["M17.1"],"tier":"special","mkt":[{"a":"80,000","b":"150,000","y":2026,"t":"ad","u":"https://orthomisr.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9/","s":"orthomisr — صفحة طبيب (2026)"},{"a":"100,000","b":"160,000","y":2026,"t":"ad","u":"https://boneclinic-egypt.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/","s":"Bone Clinic — صفحة عيادة (2026)"},{"a":"30000","b":"50000","y":"2026","t":"ad","u":"https://dramrnagy.com/%D8%A7%D9%81%D8%B6%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%85%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D9%83%D8%A8%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"استبدال الركبة الجزئي — مدى منشور في صفحة د. عمرو ناجي","n":1}]},{"id":"k-pfa","r":"knee","t":"major","n":"تغيير مفصل الرضفة الصناعي","e":"Patellofemoral arthroplasty","c":["27438"],"v":1,"im":2,"d":["M22.4","M17.1"],"tier":"special"},{"id":"k-rev1","r":"knee","t":"major","n":"مراجعة مفصل الركبة (مكون واحد)","e":"Revision TKA, one component","c":["27486"],"im":2,"d":["T84.0","M96.6"],"tier":"advanced","mkt":[{"a":"60000","b":"90000","y":"2026","t":"ad","u":"https://dramrnagy.com/%D8%A7%D9%81%D8%B6%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%85%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D9%83%D8%A8%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"إعادة جراحة استبدال الركبة — مدى منشور في صفحة د. عمرو ناجي","n":1}]},{"id":"k-revall","r":"knee","t":"major","n":"مراجعة مفصل الركبة (كل المكونات)","e":"Revision TKA, both components","c":["27487"],"im":2,"d":["T84.0","M96.6"],"tier":"advanced","mkt":[{"a":"60000","b":"90000","y":"2026","t":"ad","u":"https://dramrnagy.com/%D8%A7%D9%81%D8%B6%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%85%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D9%83%D8%A8%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"إعادة جراحة استبدال الركبة — مدى منشور في صفحة د. عمرو ناجي","n":1}]},{"id":"k-scope","r":"knee","t":"scope","n":"منظار الركبة التشخيصي","e":"Knee arthroscopy, diagnostic","c":["29870"],"im":0,"d":["M25.5","M23.9"],"tier":"mid","mkt":[{"a":"20,000","b":"","y":2026,"t":"ad","u":"https://drosamaokasha.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%85%d9%86%d8%b8%d8%a7%d8%b1-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9/","s":"د. أسامة عكاشة (2026) — «من نحو 20 ألف» للمنظار التشخيصي"}]},{"id":"k-meni","r":"knee","t":"scope","n":"استئصال الغضروف الهلالي بالمنظار","e":"Meniscectomy, medial or lateral","c":["29881"],"im":0,"d":["M23.2","S83.2"],"tier":"mid","mkt":[{"a":"30,000","b":"60,000","y":2026,"t":"ad","u":"https://drosamaokasha.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%85%d9%86%d8%b8%d8%a7%d8%b1-%d8%a7%d9%84%d8%b1%d9%83%d8%a8%d8%a9/","s":"د. أسامة عكاشة (2026) — عمليات الغضروف الهلالي"},{"a":"30000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/En/Package/Details/1175","s":"باكدج operazi (استئصال الغضاريف بالليزر/الميكروسكوب) — إقامة ليلة، شامل التخدير","n":1}]},{"id":"k-meniboth","r":"knee","t":"scope","n":"استئصال الغضروفين الهلاليين بالمنظار","e":"Meniscectomy, medial and lateral","c":["29880"],"im":0,"d":["M23.2"],"tier":"mid"},{"id":"k-menirep","r":"knee","t":"scope","n":"خياطة الغضروف الهلالي بالمنظار","e":"Meniscus repair","c":["29882"],"im":1,"d":["S83.2","M23.2"],"tier":"mid"},{"id":"k-menirep2","r":"knee","t":"scope","n":"خياطة الغضروفين الهلاليين بالمنظار","e":"Meniscus repair, both","c":["29883"],"im":1,"d":["S83.2"],"tier":"mid"},{"id":"k-loose","r":"knee","t":"scope","n":"استئصال جسم حر من الركبة بالمنظار","e":"Removal of loose body, knee","c":["29874"],"im":0,"d":["M23.4"],"tier":"mid"},{"id":"k-syn","r":"knee","t":"scope","n":"استئصال الغشاء المفصلي بالمنظار (محدود)","e":"Synovectomy, limited","c":["29875"],"im":0,"d":["M65.9"],"tier":"mid"},{"id":"k-syn2","r":"knee","t":"scope","n":"استئصال الغشاء المفصلي بالمنظار (كبير)","e":"Synovectomy, major","c":["29876"],"im":0,"d":["M65.9"],"tier":"mid"},{"id":"k-micro","r":"knee","t":"scope","n":"تنشيط نقي العظم للغضروف (ميكروفراكشر)","e":"Microfracture, knee","c":["29879"],"im":0,"d":["M93.2","M22.4"],"tier":"mid"},{"id":"k-latrel","r":"knee","t":"scope","n":"إطلاق اللفافة الخارجية للركبة","e":"Lateral retinacular release","c":["29873"],"im":0,"d":["M22.0","M22.4"],"tier":"mid"},{"id":"k-acl","r":"knee","t":"major","n":"إعادة بناء الرباط الصليبي الأمامي","e":"ACL reconstruction","c":["29888"],"im":1,"d":["S83.5","M23.5"],"tier":"skill","mkt":[{"a":"30,000","b":"120,000","y":2026,"t":"ad","u":"https://orthomisr.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%a8%d8%a7%d8%b7-%d8%a7%d9%84%d8%b5%d9%84%d9%8a%d8%a8%d9%8a/","s":"orthomisr — صفحة طبيب (نوفمبر 2026)"},{"a":"22000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/En/Package/Details/3354","s":"باكدج operazi — إقامة ليلة، شامل التخدير والمستهلكات والأدوية","n":1}]},{"id":"k-pcl","r":"knee","t":"major","n":"إعادة بناء الرباط الصليبي الخلفي","e":"PCL reconstruction","c":["29889"],"im":1,"d":["S83.5"],"tier":"skill"},{"id":"k-multilig","r":"knee","t":"major","n":"إعادة بناء الرباط الجانبي الخارجي مع الصليبي","e":"Lateral collateral ligament reconstruction","c":["27427"],"im":1,"d":["S83.4"],"tier":"skill"},{"id":"k-mpfl","r":"knee","t":"major","n":"إعادة بناء الرباط الرضفي الإنسي (MPFL)","e":"MPFL reconstruction","c":[],"v":1,"im":1,"d":["M22.0","M24.4"],"tier":"skill"},{"id":"k-ham","r":"knee","t":"minor","n":"استئصال الكيس الدهني أمام الرضفة","e":"Excision of prepatellar bursa","c":["27340"],"im":0,"d":["M70.4"],"tier":"minor"},{"id":"k-hq","r":"knee","t":"minor","n":"خياطة وتر العضلة الرباعية","e":"Quadriceps tendon repair","c":["27380"],"im":0,"d":["S76.1"],"tier":"minor"},{"id":"k-hp","r":"knee","t":"minor","n":"خياطة وتر الرضفة","e":"Patellar tendon repair","c":["27381"],"im":0,"d":["S86.8"],"tier":"minor"},{"id":"k-hto","r":"knee","t":"major","n":"قطع عظم الساق لتصحيح التقوس (HTO)","e":"Proximal tibial osteotomy","c":["27457"],"im":1,"d":["M17.1","M21.1"],"tier":"skill"},{"id":"k-dfo","r":"knee","t":"major","n":"قطع عظم الفخذ لتصحيح الاعوجاج (DFO)","e":"Distal femoral osteotomy","c":["27450"],"im":1,"d":["M21.0","M17.1"],"tier":"skill"},{"id":"k-fuse","r":"knee","t":"major","n":"تثبيت مفصل الركبة (تخليع)","e":"Knee arthrodesis","c":["27580"],"im":2,"d":["T84.0","M17.9"],"tier":"advanced"},{"id":"k-manip","r":"knee","t":"minor","n":"تحريك الركبة تحت تخدير","e":"Manipulation under anaesthesia","c":["27570"],"im":0,"d":["M24.5"],"tier":"minor"},{"id":"h-tha","r":"hip","t":"major","n":"تغيير مفصل الحوض الكامل","e":"Total hip arthroplasty","c":["27130"],"im":2,"d":["M16.1","M16.0"],"tier":"special","mkt":[{"a":"110,000","b":"130,000","y":2026,"t":"ad","u":"https://dryasserreda.com/hip-replacement-surgery-cost/","s":"د. ياسر رضا — صفحة طبيب (2026)"},{"a":"82500","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/1847","s":"باكدج operazi — 6 ليالي، شامل التخدير والمستهلكات والأدوية، غير شامل العناية المركزة","n":1}]},{"id":"h-hemi","r":"hip","t":"major","n":"نصف مفصل الحوض (رأس صناعي)","e":"Hemiarthroplasty, hip","c":["27125"],"im":2,"d":["S72.0"],"tier":"special","mkt":[{"a":"100,000","b":"115,000","y":2026,"t":"ad","u":"https://dryasserreda.com/hip-replacement-surgery-cost/","s":"د. ياسر رضا — صفحة طبيب (2026)"}]},{"id":"h-rev1a","r":"hip","t":"major","n":"مراجعة مفصل الحوض (مكون الحوض)","e":"Revision, acetabular component","c":["27137"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"h-rev1f","r":"hip","t":"major","n":"مراجعة مفصل الحوض (مكون الفخذ)","e":"Revision, femoral component","c":["27138"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"h-revall","r":"hip","t":"major","n":"مراجعة مفصل الحوض (كل المكونات)","e":"Revision, both components","c":["27134"],"im":2,"d":["T84.0"],"tier":"advanced","mkt":[{"a":"115,000","b":"130,000","y":2026,"t":"ad","u":"https://dryasserreda.com/hip-replacement-surgery-cost/","s":"د. ياسر رضا (2026) — «أو أكثر» حسب التعقيد"}]},{"id":"h-conv","r":"hip","t":"major","n":"تحويل مفصل جزئي لمفصل كامل","e":"Conversion to total hip","c":["27132"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"h-scope","r":"hip","t":"scope","n":"منظار الحوض التشخيصي","e":"Hip arthroscopy, diagnostic","c":["29860"],"im":0,"d":["M25.5"],"tier":"mid"},{"id":"h-scopelab","r":"hip","t":"scope","n":"إصلاح شفا مفصل الحوض بالمنظار","e":"Labral repair, hip","c":["29916"],"im":1,"d":["M24.8"],"tier":"skill"},{"id":"h-scopefem","r":"hip","t":"scope","n":"تسوية رأس الفخذ بالمنظار (فيموروبلاستي)","e":"Femoroplasty","c":["29914"],"im":0,"d":["M24.8"],"tier":"mid"},{"id":"h-scopeace","r":"hip","t":"scope","n":"تسوية تجويف الحوض بالمنظار","e":"Acetabuloplasty","c":["29915"],"im":0,"d":["M24.8"],"tier":"mid"},{"id":"h-pao","r":"hip","t":"major","n":"تصحيح ميل تجويف الحوض (PAO)","e":"Periacetabular osteotomy","c":[],"v":1,"im":1,"d":["M24.8","Q65.0"],"tier":"skill"},{"id":"h-core","r":"hip","t":"mid","n":"حفر رأس الفخذ لتنشيط الدورة (كور ديكومبريشن)","e":"Core decompression, hip","c":[],"v":1,"im":0,"d":["M87.0"],"tier":"mid"},{"id":"h-fuse","r":"hip","t":"major","n":"تثبيت مفصل الحوض (تخليع)","e":"Hip arthrodesis","c":["27284"],"v":1,"im":2,"d":["M16.9"],"tier":"advanced"},{"id":"s-scope","r":"shoulder","t":"scope","n":"منظار الكتف التشخيصي","e":"Shoulder arthroscopy, diagnostic","c":["29805"],"im":0,"d":["M75.9"],"tier":"mid"},{"id":"s-sad","r":"shoulder","t":"scope","n":"توسيع المسافة تحت الأخرم بالمنظار","e":"Subacromial decompression","c":["29826"],"im":0,"d":["M75.4","M75.1"],"tier":"mid"},{"id":"s-cuff","r":"shoulder","t":"scope","n":"إصلاح وتر الكفة المدورة بالمنظار","e":"Rotator cuff repair, arthroscopic","c":["29827"],"im":1,"d":["M75.1"],"tier":"skill","mkt":[{"a":"40,000","b":"70,000","y":2026,"t":"ad","u":"https://dryasserreda.com/cost-of-shoulder-tendon-rupture-surgery/","s":"د. ياسر رضا (2026) — حالات بسيطة/متوسطة"},{"a":"60,000","b":"90,000","y":2026,"t":"ad","u":"https://dryasserreda.com/cost-of-shoulder-tendon-rupture-surgery/","s":"نفس الصفحة — مع خطاطيف وإصلاحات إضافية"},{"a":"23400","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/4845","s":"باكدج operazi — إصلاح أوتار الكفة بالمنظار مع خطاطيف، إقامة ليلة","n":1}]},{"id":"s-cuffopen","r":"shoulder","t":"major","n":"إصلاح وتر الكفة المدورة مفتوح","e":"Rotator cuff repair, open","c":["23410","23412"],"im":1,"d":["M75.1"],"tier":"skill"},{"id":"s-slap","r":"shoulder","t":"scope","n":"إصلاح وتر العضلة ذات الرأسين بالمنظار (SLAP)","e":"SLAP repair","c":["29807"],"im":1,"d":["M75.2"],"tier":"mid"},{"id":"s-biceps","r":"shoulder","t":"scope","n":"تثبيت وتر العضلة ذات الرأسين (تينوديسيس)","e":"Biceps tenodesis","c":["29828"],"im":1,"d":["M75.2"],"tier":"mid"},{"id":"s-stab","r":"shoulder","t":"scope","n":"تثبيت الكتف بالمنظار (عدم استقرار)","e":"Arthroscopic capsulorrhaphy","c":["29806"],"im":1,"d":["M24.4","S43.0"],"tier":"skill","mkt":[{"a":"35000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/En/Package/Details/4909","s":"باكدج operazi — منظار الكتف لخلع متكرر بخطاطيف، إقامة ليلة","n":1}]},{"id":"s-deb","r":"shoulder","t":"scope","n":"تنظيف مفصل الكتف بالمنظار","e":"Debridement, shoulder","c":["29822","29823"],"im":0,"d":["M75.5"],"tier":"mid"},{"id":"s-mumford","r":"shoulder","t":"scope","n":"استئصال نهاية الترقوة (ممفورد)","e":"Distal clavicle excision","c":["29824"],"im":0,"d":["M19.0"],"tier":"mid"},{"id":"s-tsa","r":"shoulder","t":"major","n":"تغيير مفصل الكتف الكامل","e":"Total shoulder arthroplasty","c":["23472"],"im":2,"d":["M19.0","M75.1"],"tier":"special","mkt":[{"a":"250,000","b":"450,000","y":2026,"t":"ad","u":"https://dribrahimshaarawi.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%83%d8%aa%d9%81","s":"أ.د. إبراهيم شعراوي (2026)"}]},{"id":"s-hemi","r":"shoulder","t":"major","n":"نصف مفصل الكتف","e":"Hemiarthroplasty, shoulder","c":["23470"],"im":2,"d":["S42.2"],"tier":"special"},{"id":"s-rev1","r":"shoulder","t":"major","n":"مراجعة مفصل الكتف (مكون واحد)","e":"Revision shoulder arthroplasty, one component","c":["23473"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"s-revall","r":"shoulder","t":"major","n":"مراجعة مفصل الكتف (كل المكونات)","e":"Revision shoulder arthroplasty, both components","c":["23474"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"s-tenodesis","r":"shoulder","t":"mid","n":"تثبيت وتر العضلة ذات الرأسين مفتوح","e":"Open biceps tenodesis","c":["23430"],"im":0,"d":["M75.2"],"tier":"mid"},{"id":"s-clav","r":"shoulder","t":"minor","n":"استئصال جزء من الترقوة","e":"Partial claviculectomy","c":["23120"],"im":0,"d":["M19.0"],"tier":"minor"},{"id":"e-scope","r":"elbow","t":"scope","n":"منظار الكوع التشخيصي","e":"Elbow arthroscopy, diagnostic","c":["29830"],"im":0,"d":["M25.5"],"tier":"mid"},{"id":"e-loose","r":"elbow","t":"scope","n":"استئصال جسم حر من الكوع بالمنظار","e":"Removal of loose body, elbow","c":["29834"],"im":0,"d":["M24.0"],"tier":"mid"},{"id":"e-syn","r":"elbow","t":"scope","n":"استئصال الغشاء المفصلي للكوع بالمنظار","e":"Synovectomy, elbow","c":["29835","29836"],"im":0,"d":["M65.9"],"tier":"mid"},{"id":"e-deb","r":"elbow","t":"scope","n":"تنظيف مفصل الكوع بالمنظار","e":"Debridement, elbow","c":["29837","29838"],"im":0,"d":["M19.0"],"tier":"mid"},{"id":"e-tea","r":"elbow","t":"major","n":"تغيير مفصل الكوع الكامل","e":"Total elbow arthroplasty","c":["24361"],"im":2,"d":["M19.0"],"tier":"special"},{"id":"e-tearev","r":"elbow","t":"major","n":"مراجعة مفصل الكوع","e":"Revision total elbow arthroplasty","c":["24363"],"v":1,"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"e-tennis","r":"elbow","t":"minor","n":"إطلاق منشأ عضلات الكوع الخارجي (مرفق التنس)","e":"Lateral epicondylar release","c":["24350"],"im":0,"d":["M77.1"],"tier":"minor"},{"id":"e-golfer","r":"elbow","t":"minor","n":"إطلاق منشأ عضلات الكوع الإنسي","e":"Medial epicondylar release","c":[],"v":1,"im":0,"d":["M77.0"],"tier":"minor"},{"id":"e-cubital","r":"elbow","t":"mid","n":"توسيع/نقل العصب الزندي عند الكوع","e":"Cubital tunnel release / transposition","c":["64718"],"im":0,"d":["G56.2"],"tier":"mid","mkt":[{"a":"35,000","b":"50,000","y":2026,"t":"ad","u":"https://dribrahimshaarawi.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%b3%d9%84%d9%8a%d9%83-%d8%b9%d8%b5%d8%a8-%d8%a7%d9%84%d9%8a%d8%af","s":"أ.د. إبراهيم شعراوي (2026)"}]},{"id":"e-biceps","r":"elbow","t":"mid","n":"خياطة وتر العضلة ذات الرأسين البعيد","e":"Distal biceps repair","c":["24342"],"im":1,"d":["S46.1"],"tier":"mid"},{"id":"e-olec","r":"elbow","t":"minor","n":"استئصال الكيس الدهني للكوع","e":"Olecranon bursa excision","c":["24105"],"im":0,"d":["M70.2"],"tier":"minor"},{"id":"w-ctr","r":"hand","t":"minor","n":"إطلاق العصب الأوسط (نفق الرسغ)","e":"Carpal tunnel release","c":["64721"],"im":0,"d":["G56.0"],"tier":"minor","mkt":[{"a":"35,000","b":"50,000","y":2026,"t":"ad","u":"https://dribrahimshaarawi.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%b3%d9%84%d9%8a%d9%83-%d8%b9%d8%b5%d8%a8-%d8%a7%d9%84%d9%8a%d8%af","s":"أ.د. إبراهيم شعراوي (2026)"},{"a":"10000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/1821","s":"باكدج operazi — تسليك عصب اليد، إقامة ليلة","n":1}]},{"id":"w-trigger","r":"hand","t":"minor","n":"إطلاق إصبع الزناد","e":"Trigger finger release","c":["26055"],"im":0,"d":["M65.3"],"tier":"minor","mkt":[{"a":"25,000","b":"30,000","y":2026,"t":"ad","u":"https://dribrahimshaarawi.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%b3%d9%84%d9%8a%d9%83-%d8%b9%d8%b5%d8%a8-%d8%a7%d9%84%d9%8a%d8%af","s":"أ.د. إبراهيم شعراوي (2026)"}]},{"id":"w-deq","r":"hand","t":"minor","n":"إطلاق أوتار دي كيرفان","e":"De Quervain release","c":["25000"],"im":0,"d":["M65.4"],"tier":"minor"},{"id":"w-dup","r":"hand","t":"mid","n":"استئصال اللفافة الراحية (دوبويتران)","e":"Palmar fasciectomy","c":["26040","26045"],"im":0,"d":["M72.0"],"tier":"mid"},{"id":"w-gang","r":"hand","t":"minor","n":"استئصال كيس عقدي بالرسغ","e":"Ganglion excision, wrist","c":["25111"],"im":0,"d":["M67.4"],"tier":"minor"},{"id":"w-scope","r":"hand","t":"scope","n":"منظار الرسغ التشخيصي","e":"Wrist arthroscopy, diagnostic","c":["29840"],"im":0,"d":["M25.5"],"tier":"mid"},{"id":"w-tfcc","r":"hand","t":"scope","n":"إصلاح الغضروف المثلثي بالمنظار (TFCC)","e":"TFCC repair","c":["29846"],"im":1,"d":["S63.5"],"tier":"mid"},{"id":"w-prc","r":"hand","t":"mid","n":"استئصال الصف القريب من عظام الرسغ","e":"Proximal row carpectomy","c":["25210"],"im":0,"d":["M19.0"],"tier":"mid"},{"id":"w-wristfuse","r":"hand","t":"major","n":"تثبيت مفصل الرسغ","e":"Wrist arthrodesis","c":["25800"],"v":1,"im":1,"d":["M19.0"],"tier":"major"},{"id":"w-wristrep","r":"hand","t":"major","n":"تغيير مفصل الرسغ","e":"Total wrist arthroplasty","c":["25441"],"v":1,"im":2,"d":["M19.0"],"tier":"major"},{"id":"w-tendon","r":"hand","t":"mid","n":"خياطة وتر قابض بالإصبع","e":"Flexor tendon repair","c":["26418"],"v":1,"im":0,"d":["S66.1"],"tier":"mid"},{"id":"f-hallux","r":"foot","t":"mid","n":"إصلاح إبهام القدم الأروح","e":"Hallux valgus correction","c":["28296"],"im":1,"d":["M20.1"],"tier":"mid","mkt":[{"a":"40,000","b":"90,000","y":2026,"t":"ad","u":"https://boneartclinic.com/en/blog/foot-ankle-surgery-cost-egypt-2026","s":"Bone Art Clinic (2026)"}]},{"id":"f-halluxprox","r":"foot","t":"mid","n":"إصلاح إبهام القدم الأروح (قطع عظم المشط القريب)","e":"Hallux valgus, proximal metatarsal osteotomy","c":["28295"],"im":1,"d":["M20.1"],"tier":"mid"},{"id":"f-hammer","r":"foot","t":"minor","n":"إصلاح إصبع المطرقة","e":"Hammertoe repair","c":["28285"],"im":1,"d":["M20.4"],"tier":"minor"},{"id":"f-mort","r":"foot","t":"minor","n":"استئصال ورم مورتون العصبي","e":"Morton neuroma excision","c":["28080"],"im":0,"d":["G57.6"],"tier":"minor"},{"id":"f-fascia","r":"foot","t":"minor","n":"قطع اللفافة الأخمصية","e":"Plantar fasciotomy","c":["28008"],"im":0,"d":["M72.2"],"tier":"minor"},{"id":"f-anklescope","r":"foot","t":"scope","n":"منظار الكاحل","e":"Ankle arthroscopy","c":["29894","29897"],"im":0,"d":["M25.5"],"tier":"mid","mkt":[{"a":"40,000","b":"85,000","y":2026,"t":"ad","u":"https://boneartclinic.com/en/blog/foot-ankle-surgery-cost-egypt-2026","s":"Bone Art Clinic (2026)"}]},{"id":"f-ocd","r":"foot","t":"scope","n":"منظار الكاحل لعلاج الغضروف المفصلي (OCD)","e":"Ankle arthroscopy with drilling","c":["29891"],"im":0,"d":["M93.2"],"tier":"mid"},{"id":"f-achilles","r":"foot","t":"mid","n":"خياطة وتر أخيل","e":"Achilles tendon repair","c":["27650"],"im":0,"d":["S86.0"],"tier":"mid","mkt":[{"a":"20,000","b":"100,000","y":2026,"t":"ad","u":"https://drosamaokasha.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%88%d8%aa%d8%b1-%d8%a3%d9%83%d9%8a%d9%84%d8%b3/","s":"د. أسامة عكاشة (2026) — حسب نوع القطع"},{"a":"45,000","b":"100,000","y":2026,"t":"ad","u":"https://boneartclinic.com/en/blog/foot-ankle-surgery-cost-egypt-2026","s":"Bone Art Clinic (2026)"}]},{"id":"f-tar","r":"foot","t":"major","n":"تغيير مفصل الكاحل الكامل","e":"Total ankle arthroplasty","c":["27702"],"im":2,"d":["M19.0"],"tier":"special"},{"id":"f-tarrev","r":"foot","t":"major","n":"مراجعة مفصل الكاحل","e":"Revision ankle arthroplasty","c":["27703"],"im":2,"d":["T84.0"],"tier":"advanced"},{"id":"f-anklefuse","r":"foot","t":"major","n":"تثبيت مفصل الكاحل","e":"Ankle arthrodesis","c":["27870"],"im":2,"d":["M19.0"],"tier":"special","mkt":[{"a":"40,000","b":"90,000","y":2026,"t":"ad","u":"https://dr-amramal.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ab%d8%a8%d9%8a%d8%aa-%d9%85%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%83%d8%a7%d8%ad%d9%84-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/","s":"د. عمرو أمل (2026)"}]},{"id":"f-subtalar","r":"foot","t":"major","n":"تثبيت مفصل تحت الكاحل","e":"Subtalar arthrodesis","c":["28725"],"im":2,"d":["M19.0"],"tier":"special"},{"id":"f-triple","r":"foot","t":"major","n":"تثبيت ثلاثي (خلف القدم)","e":"Triple arthrodesis","c":["28715"],"im":2,"d":["M21.4"],"tier":"advanced"},{"id":"f-flat","r":"foot","t":"major","n":"إصلاح القدم المسطحة (إعادة بناء)","e":"Flatfoot reconstruction","c":[],"v":1,"im":2,"d":["M21.4"],"tier":"major","mkt":[{"a":"70,000","b":"150,000","y":2026,"t":"ad","u":"https://boneartclinic.com/en/blog/foot-ankle-surgery-cost-egypt-2026","s":"Bone Art Clinic (2026)"}]},{"id":"p-disc","r":"spine","t":"major","n":"استئصال الغضروف القطني (ميكرو)","e":"Lumbar microdiscectomy","c":["63030"],"im":0,"d":["M51.1","M54.4"],"tier":"skill","mkt":[{"a":"40,000","b":"80,000","y":2026,"t":"ad","u":"https://dryasserreda.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%b2%d9%84%d8%a7%d9%82-%d8%a7%d9%84%d8%ba%d8%b6%d8%b1%d9%88%d9%81%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d9%86%d8%b8/","s":"د. ياسر رضا (2026)"},{"a":"30,000","b":"80,000","y":2026,"t":"ad","u":"https://drhusseinzakaria.com/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d9%85%d9%88%d8%af-%d8%a7%d9%84%d9%81%d9%82%d8%b1%d9%8a-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/","s":"د. حسين زكريا (2026) — الانزلاق القطني"}]},{"id":"p-lamin","r":"spine","t":"major","n":"توسيع القناة القطنية","e":"Lumbar laminectomy / decompression","c":["63047"],"im":0,"d":["M48.0"],"tier":"skill"},{"id":"p-plif","r":"spine","t":"major","n":"دمج فقرات قطني خلفي (PLIF/TLIF)","e":"Posterior interbody fusion, lumbar","c":["22630","22633"],"im":2,"d":["M48.0","M43.1"],"tier":"advanced"},{"id":"p-fusion","r":"spine","t":"major","n":"دمج فقرات قطني خلفي جانبي","e":"Posterolateral fusion, lumbar","c":["22612"],"im":2,"d":["M43.1","M48.0"],"tier":"advanced","mkt":[{"a":"60,000","b":"100,000","y":2026,"t":"ad","u":"https://drmoradomar.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%aa%d8%ab%d8%a8%d9%8a%d8%aa-%d8%a7%d9%84%d9%81%d9%82%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/","s":"د. مراد عمر (2026)"},{"a":"30000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/5703","s":"باكدج operazi — تثبيت الفقرات القطنية بالشرائح والمسامير، إقامة ليلة","n":1}]},{"id":"p-acdf","r":"spine","t":"major","n":"دمج فقرات عنقي أمامي (ACDF)","e":"Anterior cervical discectomy and fusion","c":["22551"],"im":2,"d":["M50.1","M47.9"],"tier":"advanced"},{"id":"p-cda","r":"spine","t":"major","n":"تغيير غضروف عنقي صناعي","e":"Cervical disc arthroplasty","c":["22856"],"im":2,"d":["M50.1"],"tier":"advanced"},{"id":"p-laminoplasty","r":"spine","t":"major","n":"توسيع القناة العنقية (لامينوبلاستي)","e":"Cervical laminoplasty","c":["63050"],"im":1,"d":["M48.0"],"tier":"advanced"},{"id":"p-vertebro","r":"spine","t":"mid","n":"حقن إسمنت بالفقرة (فيرتيبروبلاستي)","e":"Vertebroplasty","c":["22520","22521"],"im":1,"d":["M80.0","M48.5"],"tier":"skill"},{"id":"p-kypho","r":"spine","t":"mid","n":"تسليك الفقرة بالبالون (كايفوبلاستي)","e":"Kyphoplasty","c":["22524","22525"],"im":1,"d":["M80.0"],"tier":"skill"},{"id":"p-scoli","r":"spine","t":"major","n":"تصحيح انحناء العمود الفقري","e":"Scoliosis correction and fusion","c":["22802"],"im":2,"d":["M41.1"],"tier":"advanced"},{"id":"p-si","r":"spine","t":"mid","n":"دمج المفصل العجزي الحرقفي","e":"Sacroiliac joint fusion","c":["27279"],"im":2,"d":["M46.1"],"tier":"advanced"},{"id":"c-inj-knee","r":"clinic","t":"inj","n":"حقن مفصل الركبة","e":"Knee joint injection","c":["20610"],"im":0,"d":["M17.1","M25.5"],"tier":"simple"},{"id":"c-inj-sh","r":"clinic","t":"inj","n":"حقن مفصل الكتف","e":"Shoulder joint injection","c":["20610"],"im":0,"d":["M75.0","M75.1"],"tier":"simple"},{"id":"c-inj-hip","r":"clinic","t":"inj","n":"حقن مفصل الحوض","e":"Hip joint injection","c":["20610"],"im":0,"d":["M16.1"],"tier":"simple"},{"id":"c-inj-us","r":"clinic","t":"inj","n":"حقن مفصل بالموجات فوق الصوتية","e":"Joint injection with ultrasound guidance","c":["20611"],"im":0,"d":["M25.5"],"tier":"simple"},{"id":"c-asp","r":"clinic","t":"inj","n":"سحب سائل من المفصل","e":"Joint aspiration","c":["20610"],"im":0,"d":["M25.0"],"tier":"simple"},{"id":"c-cast","r":"clinic","t":"inj","n":"تجبير / تثبيت كسر بدون جراحة","e":"Cast application","c":["29075"],"im":0,"d":["S52.5","S82.6"],"tier":"simple"},{"id":"c-red-sh","r":"clinic","t":"inj","n":"رد خلع الكتف","e":"Closed reduction, shoulder dislocation","c":["23650"],"v":1,"im":0,"d":["S43.0"],"tier":"simple"},{"id":"c-red-el","r":"clinic","t":"inj","n":"رد خلع الكوع","e":"Closed reduction, elbow dislocation","c":["24600"],"v":1,"im":0,"d":["S53.1"],"tier":"simple"},{"id":"c-fx-closed","r":"clinic","t":"inj","n":"رد وتثبيت كسر مغلق","e":"Closed fracture reduction","c":["27752"],"v":1,"im":0,"d":["S82.2"],"tier":"simple"},{"id":"x-deb-open","r":"misc","t":"fx","n":"تنظيف جرح وتثبيت كسر مفتوح","e":"Debridement of open fracture","c":["11012"],"im":1,"d":["T81.4"],"tier":"major"},{"id":"x-ak","r":"misc","t":"major","n":"بتر فوق الركبة","e":"Above-knee amputation","c":["27590"],"im":0,"d":["M86.9","T84.0"],"tier":"major"},{"id":"x-bk","r":"misc","t":"major","n":"بتر تحت الركبة","e":"Below-knee amputation","c":["27880"],"im":0,"d":["M86.9"],"tier":"major"},{"id":"x-toe","r":"misc","t":"minor","n":"بتر إصبع قدم","e":"Toe amputation","c":["28820"],"im":0,"d":["M86.9"],"tier":"minor"},{"id":"x-tumour","r":"misc","t":"mid","n":"استئصال ورم عظمي حميد","e":"Excision of benign bone tumour","c":["27327"],"v":1,"im":1,"d":["D16.2"],"tier":"mid"},{"id":"x-osteomy","r":"misc","t":"major","n":"تنظيف التهاب عظم ونقي","e":"Sequestrectomy / osteomyelitis debridement","c":[],"v":1,"im":0,"d":["M86.9"],"tier":"major"},{"id":"x-fx-ankle","r":"foot","t":"fx","n":"تثبيت كسر الكاحل (شرائح ومسامير)","e":"Ankle fracture ORIF","c":["27814","27823"],"im":2,"d":["S82.6","S82.8"],"tier":"major","mkt":[{"a":"50,000","b":"120,000","y":2026,"t":"ad","u":"https://boneartclinic.com/en/blog/foot-ankle-surgery-cost-egypt-2026","s":"Bone Art Clinic (2026)"},{"a":"40,000","b":"80,000","y":2026,"t":"ad","u":"https://dr-amramal.com/%d8%aa%d8%b1%d9%83%d9%8a%d8%a8-%d8%b4%d8%b1%d8%a7%d8%a6%d8%ad-%d9%88%d9%85%d8%b3%d8%a7%d9%85%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a7%d9%84%d9%83%d8%a7%d8%ad%d9%84/","s":"د. عمرو أمل (2026)"}]},{"id":"x-fx-radius","r":"hand","t":"fx","n":"تثبيت كسر الكعبرة البعيد","e":"Distal radius fracture ORIF","c":["25607","25608","25609"],"im":2,"d":["S52.5"],"tier":"major","mkt":[{"a":"8000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/5966","s":"باكدج operazi — تثبيت عظمة الكعبرة أو الزند، شامل التخدير والمستهلكات والأدوية","n":1}]},{"id":"x-fx-humerus","r":"shoulder","t":"fx","n":"تثبيت كسر أعلى عظمة العضد","e":"Proximal humerus fracture ORIF","c":["23615"],"im":2,"d":["S42.2"],"tier":"major","mkt":[{"a":"20000","b":"","y":"2026","t":"hosp","u":"https://www.clinido.com/en/services/profile/42047/3480","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسر الساعد أو العضد بشرائح ومسامير","n":1}]},{"id":"x-fx-clavicle","r":"shoulder","t":"fx","n":"تثبيت كسر الترقوة","e":"Clavicle fracture ORIF","c":["23515"],"im":1,"d":["S42.0"],"tier":"mid","mkt":[{"a":"8000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/5961","s":"باكدج operazi — تثبيت منتصف عظمة الترقوة، شامل التخدير والمستهلكات والأدوية","n":1}]},{"id":"x-fx-disthum","r":"elbow","t":"fx","n":"تثبيت كسر أسفل عظمة العضد","e":"Distal humerus fracture ORIF","c":["24546"],"im":2,"d":["S42.4"],"tier":"major","mkt":[{"a":"20000","b":"","y":"2026","t":"hosp","u":"https://www.clinido.com/en/services/profile/42047/3480","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسر الساعد أو العضد بشرائح ومسامير","n":1}]},{"id":"x-fx-neck","r":"hip","t":"fx","n":"تثبيت كسر عنق الفخذ","e":"Femoral neck fracture fixation","c":["27236"],"im":2,"d":["S72.0"],"tier":"major","mkt":[{"a":"30000","b":"","y":"2026","t":"hosp","u":"https://clinido.com/ar/services/profile/42047/3487","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسور منطقة الورك وأعلى عظمة الفخذ","n":1}]},{"id":"x-fx-inter","r":"hip","t":"fx","n":"تثبيت كسر بين المدورين","e":"Intertrochanteric fracture fixation","c":["27244"],"im":2,"d":["S72.1"],"tier":"major","mkt":[{"a":"30000","b":"","y":"2026","t":"hosp","u":"https://clinido.com/ar/services/profile/42047/3487","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسور منطقة الورك وأعلى عظمة الفخذ","n":1}]},{"id":"x-fx-patella","r":"knee","t":"fx","n":"تثبيت كسر الرضفة","e":"Patella fracture fixation","c":["27524"],"im":1,"d":["S82.0"],"tier":"mid"},{"id":"x-fx-tibia","r":"knee","t":"fx","n":"تثبيت كسر جسم الساق بالمسمار النخاعي","e":"Tibial shaft intramedullary nailing","c":["27759"],"im":2,"d":["S82.2"],"tier":"major","mkt":[{"a":"35000","b":"150000","y":"2026","t":"ad","u":"https://dr-ahmedelgendy.com/%d8%b3%d8%b9%d8%b1-%D8%A7%D9%84%D9%85%D8%B3%D9%85%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D8%AE%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"مدى الأسعار المنشورة لعملية المسمار النخاعي في مصر (مش متوسط سوق)","n":1}]},{"id":"x-fx-femur","r":"hip","t":"fx","n":"تثبيت كسر جسم الفخذ بالمسمار النخاعي","e":"Femoral shaft intramedullary nailing","c":["27506"],"im":2,"d":["S72.3"],"tier":"major","mkt":[{"a":"70,000","b":"150,000","y":2026,"t":"ad","u":"https://dr-amramal.com/%d8%b3%d8%b9%d8%b1-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d9%85%d8%a7%d8%b1-%d8%a7%d9%84%d9%86%d8%ae%d8%a7%d8%b9%d9%8a-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/","s":"د. عمرو أمل (2026) — المسمار النخاعي"},{"a":"35000","b":"150000","y":"2026","t":"ad","u":"https://dr-ahmedelgendy.com/%d8%b3%d8%b9%d8%b1-%D8%A7%D9%84%D9%85%D8%B3%D9%85%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D8%AE%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/","s":"مدى الأسعار المنشورة لعملية المسمار النخاعي في مصر (مش متوسط سوق)","n":1}]},{"id":"x-fx-plateau","r":"knee","t":"fx","n":"تثبيت كسر المنصة التيبية","e":"Tibial plateau fracture ORIF","c":["27536"],"im":2,"d":["S82.1"],"tier":"major"},{"id":"x-fx-calc","r":"foot","t":"fx","n":"تثبيت كسر عظمة الكعب","e":"Calcaneus fracture ORIF","c":["28415"],"im":2,"d":["S92.0"],"tier":"major"},{"id":"x-fx-forearm","r":"hand","t":"fx","n":"تثبيت كسر الساعد (الكعبرة والزند)","e":"Forearm both-bone fracture ORIF","c":["25574"],"im":2,"d":["S52.3"],"tier":"major","mkt":[{"a":"8000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/5966","s":"باكدج operazi — تثبيت عظمة الكعبرة أو الزند، شامل التخدير والمستهلكات والأدوية","n":1}]},{"id":"x-fx-pelvis","r":"hip","t":"fx","n":"تثبيت كسر الحوض","e":"Pelvic ring fracture fixation","c":["27217","27218"],"im":2,"d":["S32.8"],"tier":"advanced","mkt":[{"a":"80000","b":"200000","y":"2026","t":"ad","u":"https://dr-amramal.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%83%d8%b3%d8%b1-%d8%a7%d9%84%d8%ad%d9%88%d8%b6-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/","s":"مدى استرشادي منشور لكسور الحوض في مصر — صفحة د. عمرو أمل","n":1}]},{"id":"x-fx-upper","r":"hand","t":"fx","n":"تثبيت كسر طرف علوي (شريحة ومسامير)","e":"Upper limb fracture fixation, plate and screws","c":[],"v":1,"im":2,"d":["S52.5"],"tier":"major","mkt":[{"a":"15000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/4125","s":"باكدج operazi — تثبيت كسور بالشرائح والمسامير (عام)، شامل التخدير والمستهلكات والأدوية","n":1},{"a":"25000","b":"100000","y":"2026","t":"ad","u":"https://hip-knee.com/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/%D8%B9%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/%D8%AA%D9%83%D9%84%D9%81%D8%A9-%D8%B9%D9%85%D9%84%D9%8a%D8%a9-%D8%A7%D9%84%D8%b4%D8%b1%D8%a7%D8%A6%D8%AD-%D9%88%D8%A7%D9%84%D9%85%D8%b3%D8%a7%D9%85%D9%8a%D8%b1/","s":"مدى منشور لتكلفة الشرائح والمسامير في مصر — عيادة الركبة والفخذ","n":1}]},{"id":"x-fx-lower","r":"foot","t":"fx","n":"تثبيت كسر طرف سفلي (شريحة ومسامير)","e":"Lower limb fracture fixation, plate and screws","c":[],"v":1,"im":2,"d":["S82.6"],"tier":"major","mkt":[{"a":"15000","b":"","y":"2026","t":"hosp","u":"https://operazi.com/ar/Package/Details/4125","s":"باكدج operazi — تثبيت كسور بالشرائح والمسامير (عام)، شامل التخدير والمستهلكات والأدوية","n":1},{"a":"25000","b":"100000","y":"2026","t":"ad","u":"https://hip-knee.com/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/%D8%B9%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/%D8%AA%D9%83%D9%84%D9%81%D8%A9-%D8%B9%D9%85%D9%84%D9%8a%D8%a9-%D8%A7%D9%84%D8%b4%D8%b1%D8%a7%D8%A6%D8%AD-%D9%88%D8%A7%D9%84%D9%85%D8%b3%D8%a7%D9%85%D9%8a%D8%b1/","s":"مدى منشور لتكلفة الشرائح والمسامير في مصر — عيادة الركبة والفخذ","n":1}]},{"id":"peds-upper","r":"hand","t":"fx","n":"تثبيت كسر طرف علوي عند الأطفال (أسلاك وجبس)","e":"Paediatric upper limb fracture fixation, wires and cast","c":[],"v":1,"im":0,"d":[],"tier":"minor","mkt":[{"a":"10000","b":"","y":"2026","t":"hosp","u":"https://www.clinido.com/en/services/profile/42047/3478","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسر طرف علوي عند الأطفال بأسلاك وجبس","n":1}]},{"id":"peds-lower","r":"foot","t":"fx","n":"تثبيت كسر طرف سفلي عند الأطفال (أسلاك وجبس)","e":"Paediatric lower limb fracture fixation, wires and cast","c":[],"v":1,"im":0,"d":[],"tier":"minor","mkt":[{"a":"10000","b":"","y":"2026","t":"hosp","u":"https://clinido.com/en/services/profile/42085/3479","s":"سعر عملية معلن على CliniDo (عيادة د. مؤمن مصطفى) — تثبيت كسر طرف سفلي عند الأطفال بأسلاك وجبس","n":1}]}],"diagnoses":[{"c":"M17.0","n":"خشونة الركبة الأولية (الجانبين)","p":["k-tka","k-uka"]},{"c":"M17.1","n":"خشونة الركبة الأولية (جانب واحد)","p":["k-tka","k-uka","k-hto"]},{"c":"M17.9","n":"خشونة الركبة غير محددة","p":["k-tka"]},{"c":"M23.2","n":"تهتك الغضروف الهلالي (إصابة قديمة)","p":["k-meni","k-menirep"]},{"c":"S83.2","n":"قطع الغضروف الهلالي (إصابة حديثة)","p":["k-meni","k-menirep"]},{"c":"S83.5","n":"قطع/شد الرباط الصليبي","p":["k-acl","k-pcl"]},{"c":"S83.4","n":"قطع الرباط الجانبي للركبة","p":["k-multilig"]},{"c":"M23.4","n":"جسم حر داخل الركبة","p":["k-loose"]},{"c":"M23.5","n":"عدم استقرار مزمن للركبة","p":["k-acl"]},{"c":"M22.0","n":"خلع متكرر للرضفة","p":["k-mpfl","k-latrel"]},{"c":"M22.4","n":"تلين غضروف الرضفة","p":["k-micro","k-latrel","k-pfa"]},{"c":"M93.2","n":"التهاب عظمي غضروفي مفصول (OCD)","p":["k-micro","f-ocd"]},{"c":"M65.9","n":"التهاب الغشاء المفصلي","p":["k-syn","e-syn"]},{"c":"M70.4","n":"التهاب الكيس الدهني أمام الرضفة","p":["k-ham"]},{"c":"M76.5","n":"التهاب وتر الرضفة","p":["c-inj-knee"]},{"c":"M25.0","n":"دم في المفصل","p":["c-asp","k-scope"]},{"c":"M25.5","n":"ألم في المفصل","p":["c-inj-knee","k-scope"]},{"c":"M21.0","n":"اعوجاج للخارج (فالجس)","p":["k-dfo"]},{"c":"M21.1","n":"اعوجاج للداخل (فاروس)","p":["k-hto"]},{"c":"M24.4","n":"خلع/عدم استقرار متكرر للمفصل","p":["s-stab","k-mpfl"]},{"c":"M24.5","n":"تصلب المفصل (قلة حركة)","p":["k-manip"]},{"c":"M24.0","n":"جسم حر في المفصل","p":["e-loose","k-loose"]},{"c":"M24.8","n":"اضطراب مفصل آخر محدد (تصادم)","p":["h-scopelab","h-scopefem"]},{"c":"M16.0","n":"خشونة الحوض الأولية (الجانبين)","p":["h-tha"]},{"c":"M16.1","n":"خشونة الحوض الأولية (جانب واحد)","p":["h-tha"]},{"c":"M16.9","n":"خشونة الحوض غير محددة","p":["h-tha"]},{"c":"M87.0","n":"موت رأس الفخذ (AVN)","p":["h-core","h-tha"]},{"c":"M70.6","n":"التهاب الكيس الدهني للمدور الكبير","p":["c-inj-hip"]},{"c":"Q65.0","n":"خلع الورك الولادي (جانب واحد)","p":["h-pao"]},{"c":"M75.0","n":"التصاق الكتف (كتف متجمدة)","p":["c-inj-sh","s-scope"]},{"c":"M75.1","n":"تمزق/التهاب وتر الكفة المدورة","p":["s-cuff","s-cuffopen"]},{"c":"M75.2","n":"التهاب وتر العضلة ذات الرأسين","p":["s-slap","s-biceps","s-tenodesis"]},{"c":"M75.3","n":"التهاب وتر متكلس","p":["s-scope","c-inj-sh"]},{"c":"M75.4","n":"تصادم تحت الأخرم","p":["s-sad"]},{"c":"M75.5","n":"التهاب الكيس الدهني للكتف","p":["s-deb"]},{"c":"M75.9","n":"اضطراب الكتف غير محدد","p":["s-scope"]},{"c":"S43.0","n":"خلع مفصل الكتف","p":["s-stab","c-red-sh"]},{"c":"S43.1","n":"خلع المفصل الأخرمي الترقوي","p":["s-mumford"]},{"c":"M77.0","n":"التهاب منشأ عضلات الكوع الإنسي","p":["e-golfer"]},{"c":"M77.1","n":"التهاب منشأ عضلات الكوع الخارجي (مرفق التنس)","p":["e-tennis"]},{"c":"M70.2","n":"التهاب الكيس الدهني للكوع","p":["e-olec"]},{"c":"G56.0","n":"ضغط العصب الأوسط (نفق الرسغ)","p":["w-ctr"]},{"c":"G56.2","n":"إصابة/ضغط العصب الزندي","p":["e-cubital"]},{"c":"M65.3","n":"إصبع الزناد","p":["w-trigger"]},{"c":"M65.4","n":"التهاب أوتار دي كيرفان","p":["w-deq"]},{"c":"M72.0","n":"تليف اللفافة الراحية (دوبويتران)","p":["w-dup"]},{"c":"M67.4","n":"كيس عقدي (جانجليون)","p":["w-gang"]},{"c":"M18.1","n":"خشونة مفصل الإبهام","p":["w-gang"]},{"c":"M20.1","n":"إبهام القدم الأروح (بنيون)","p":["f-hallux","f-halluxprox"]},{"c":"M20.2","n":"تيبس إبهام القدم","p":["f-hallux"]},{"c":"M20.4","n":"أصابع المطرقة","p":["f-hammer"]},{"c":"M21.4","n":"القدم المسطحة","p":["f-flat","f-triple"]},{"c":"M72.2","n":"التهاب اللفافة الأخمصية","p":["f-fascia","c-inj-knee"]},{"c":"G57.6","n":"إصابة العصب الأخمصي (مورتون)","p":["f-mort"]},{"c":"M76.6","n":"التهاب وتر أخيل","p":["c-inj-knee"]},{"c":"S86.0","n":"قطع وتر أخيل","p":["f-achilles"]},{"c":"M19.0","n":"خشونة مفصل أخرى","p":["f-anklefuse","f-tar","w-wristfuse"]},{"c":"M54.5","n":"ألم أسفل الظهر","p":["p-lamin","c-inj-knee"]},{"c":"M54.4","n":"ألم أسفل الظهر مع عرق النسا","p":["p-disc"]},{"c":"M51.1","n":"انزلاق غضروفي قطني مع أعراض جذرية","p":["p-disc"]},{"c":"M48.0","n":"تضيق القناة الفقرية","p":["p-lamin","p-laminoplasty"]},{"c":"M43.1","n":"انزلاق فقرة (سبونديلوليستيسيس)","p":["p-fusion","p-plif"]},{"c":"M50.1","n":"انزلاق غضروفي عنقي","p":["p-acdf","p-cda"]},{"c":"M47.9","n":"خشونة الفقرات العنقية","p":["p-acdf"]},{"c":"M41.1","n":"انحناء العمود الفقري عند المراهقين","p":["p-scoli"]},{"c":"M46.1","n":"التهاب المفصل العجزي الحرقفي","p":["p-si"]},{"c":"M48.5","n":"انهيار فقرة (كسر هشاشة)","p":["p-vertebro","p-kypho"]},{"c":"M80.0","n":"هشاشة عظام مع كسر مرضي","p":["p-vertebro","p-kypho"]},{"c":"S72.0","n":"كسر عنق الفخذ","p":["h-hemi","h-tha"]},{"c":"S72.1","n":"كسر بين المدورين","p":["h-hemi","h-tha"]},{"c":"S72.3","n":"كسر جسم عظمة الفخذ","p":["h-tha"]},{"c":"S72.4","n":"كسر أسفل عظمة الفخذ","p":["k-fuse"]},{"c":"S82.0","n":"كسر الرضفة","p":["k-hp"]},{"c":"S82.1","n":"كسر أعلى عظمة الساق","p":["k-hto"]},{"c":"S82.2","n":"كسر جسم عظمة الساق","p":["c-fx-closed"]},{"c":"S82.6","n":"كسر الكعب الخارجي","p":["c-cast"]},{"c":"S82.8","n":"كسر الكعبين/الثلاثة","p":["c-cast"]},{"c":"S92.0","n":"كسر عظمة الكعب","p":["c-cast"]},{"c":"S92.3","n":"كسر مشط القدم","p":["c-cast"]},{"c":"S42.0","n":"كسر الترقوة","p":["s-clav"]},{"c":"S42.2","n":"كسر أعلى عظمة العضد","p":["s-hemi","s-tsa"]},{"c":"S42.4","n":"كسر أسفل عظمة العضد","p":["e-tea"]},{"c":"S46.1","n":"قطع وتر العضلة ذات الرأسين","p":["e-biceps"]},{"c":"S52.0","n":"كسر أعلى عظمة الزند","p":["c-red-el"]},{"c":"S52.1","n":"كسر رأس/عنق عظمة الكعبرة","p":["c-red-el"]},{"c":"S52.5","n":"كسر الكعبرة البعيد","p":["c-cast"]},{"c":"S53.1","n":"خلع مفصل الكوع","p":["c-red-el"]},{"c":"S62.0","n":"كسر العظم الزورقي","p":["w-scope"]},{"c":"S62.3","n":"كسر مشط اليد","p":["w-tendon"]},{"c":"S62.5","n":"كسر سلاميات الأصابع","p":["w-tendon"]},{"c":"S63.5","n":"التواء الرسغ","p":["w-tfcc","w-scope"]},{"c":"S66.1","n":"قطع وتر قابض بالإصبع","p":["w-tendon"]},{"c":"S76.1","n":"قطع وتر العضلة الرباعية","p":["k-hq"]},{"c":"S86.8","n":"إصابة أوتار أخرى بالساق","p":["k-hp"]},{"c":"T84.0","n":"مضاعفة ميكانيكية لمفصل صناعي","p":["k-rev1","k-revall","h-rev1a","h-revall"]},{"c":"M96.6","n":"مضاعفة بعد تثبيت كسر/مفصل","p":["k-rev1"]},{"c":"M86.9","n":"التهاب عظم ونقي","p":["x-osteomy","x-deb-open"]},{"c":"T81.4","n":"التهاب بعد إجراء جراحي","p":["x-deb-open"]},{"c":"D16.2","n":"ورم عظمي حميد في الطرف السفلي","p":["x-tumour"]},{"c":"M62.8","n":"إصابة عضلية أخرى","p":["x-deb-open"]},{"c":"M23.9","n":"اضطراب داخلي في الركبة غير محدد","p":["k-scope","k-meni"]},{"c":"S52.3","n":"كسر جسم عظمة الكعبرة","p":["x-fx-forearm"]},{"c":"S32.8","n":"كسر الحوض/الفقرات القطنية","p":["x-fx-pelvis"]},{"c":"S52.4","n":"كسر الساعد (الكعبرة والزند)","p":["x-fx-forearm"]}],"tiers":[{"id":"simple","n":"عملية بسيطة","or":275,"surgeon":800,"anes":150,"assist":0},{"id":"minor","n":"عملية صغرى","or":550,"surgeon":1200,"anes":250,"assist":0},{"id":"mid","n":"عملية متوسطة","or":650,"surgeon":1800,"anes":350,"assist":0},{"id":"major","n":"عملية كبرى","or":850,"surgeon":2700,"anes":550,"assist":275},{"id":"skill","n":"عملية ذات مهارة","or":1050,"surgeon":4100,"anes":825,"assist":400},{"id":"special","n":"عملية ذات طابع خاص","or":1350,"surgeon":6000,"anes":1200,"assist":600},{"id":"advanced","n":"عملية متقدمة","or":1650,"surgeon":9000,"anes":1800,"assist":900}],"stay":{"room":500,"icu":1000,"icuPrivate":1250,"nursery":300,"nurse":50,"resident":75,"consultant":200},"tariffNote":"درجات العمليات وبنود الإقامة/التمريض من لائحة 2026 في الملف اللي بعته (المصدر: لائحة 2026 — القاهرة). الأرقام دي أتعاب ورسوم لائحة، مش أسعار سوق خاص.","clinicItems":[{"code":"4751","n":"جبس تحت الكوع","p":580},{"code":"4776","n":"جبيرة تحت الكوع","p":425},{"code":"4752","n":"جبس فوق الكوع","p":610},{"code":"4777","n":"جبيرة فوق الكوع","p":500},{"code":"4781","n":"جبس زورقي","p":650},{"code":"4753","n":"جبس تحت الركبة","p":770},{"code":"4778","n":"جبيرة تحت الركبة","p":500},{"code":"4754","n":"جبس فوق الركبة","p":805},{"code":"4779","n":"جبيرة فوق الركبة","p":580},{"code":"4755","n":"بنطلون الجبس","p":1160},{"code":"4756","n":"جبس نصف الفخذ إلى نصف الساق","p":810},{"code":"4758","n":"شد جلدي بالعيادة","p":350},{"code":"4759","n":"تصليح تشوه بقدم واحدة بالجبس","p":460},{"code":"4760","n":"رفع الجبس بالعيادة","p":140},{"code":"4768","n":"بذل للركبة","p":410},{"code":"4769","n":"حقنة داخل المفصل (بدون ثمن الدواء)","p":215},{"code":"4771","n":"تصليح تشوه خلقي بقدم واحدة (بلاستر)","p":230},{"code":"4774","n":"رباط ضاغط لاصق (بدون ثمن الرباط)","p":140},{"code":"4775","n":"رباط بنكرت للكتف/الركبة","p":140},{"code":"4780","n":"رد كسر","p":250},{"code":"4782","n":"سلاب جبس","p":500},{"code":"4783","n":"سلاب للأصبع","p":340}],"marketRefs":[{"n":"تغيير مفصل الركبة الكامل","range":"100,000 – 220,000 ج.م","src":"https://boneclinic-egypt.com/سعر-عملية-تغيير-مفصل-الركبة-في-مصر/","date":"2026","note":"إعلان عيادة على النت — مش تسعير رسمي"},{"n":"تغيير مفصل الركبة الكامل","range":"70,000 – 220,000 ج.م","src":"https://drkarimsamir.com/سعر-عملية-تغيير-مفصل-الركبة/","date":"2025","note":"إعلان طبيب — النطاق واسع جداً"}],"marketNote":"كل الأرقام دي من صفحات أطباء وعيادات على النت (2025–2026)، مش تسعير رسمي ولا باكدج معلن من مستشفى. مفيش رقم هنا من غير لينك.","anchor2023":{"label":"مؤسسة العلاجية 2023","note":"أسعار 2023 — مرجع تاريخي، مش سعر 2026. اللائحة نفسها بتحسب العملية بدرجة (بسيطة/صغرى/متوسطة/كبرى/مهارة خاصة/طابع خاص/متقدمة).","room":[{"n":"جناح رويال","p":1450},{"n":"جناح مميز","p":1250},{"n":"جناح عادي","p":1150},{"n":"أولى فاخر","p":1000},{"n":"أولى ممتاز","p":900},{"n":"أولى عادية","p":660},{"n":"ثانية فاخر","p":420},{"n":"ثانية ممتازة","p":360},{"n":"ثانية عادية","p":300}],"packages":[{"cls":"جناح","grade":"كبرى وما فوقها","p":10000},{"cls":"جناح","grade":"متوسطة","p":7000},{"cls":"جناح","grade":"صغرى","p":3900},{"cls":"أولى","grade":"كبرى وما فوقها","p":7200},{"cls":"أولى","grade":"متوسطة","p":4700},{"cls":"أولى","grade":"صغرى","p":2700},{"cls":"ثانية","grade":"كبرى وما فوقها","p":5400},{"cls":"ثانية","grade":"متوسطة","p":2650},{"cls":"ثانية","grade":"صغرى","p":1750}],"care":[{"grade":"متقدمة","p":700},{"grade":"ذات طابع خاص","p":630},{"grade":"مهارة خاصة","p":550},{"grade":"كبرى","p":470},{"grade":"متوسطة","p":390},{"grade":"صغرى","p":320},{"grade":"بسيطة","p":240}],"orItems":[{"n":"منظار الركبة أو المفصل (بدون سلاح الشيفر)","p":2100},{"n":"جهاز منشار للعظام","p":240}]},"implantNote":{"ids":["k-tka","k-uka","k-pfa","h-tha","h-hemi","k-rev1","k-revall"],"text":"سعر المفصل الصناعي وحده (من غير العملية) منشور في صفحة د. عمرو ناجي 2026: 15,000–40,000 ج.م.","url":"https://dramrnagy.com/%D8%A7%D9%81%D8%B6%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%85%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D9%83%D8%A8%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/"}};
+
+/* ---------- storage ---------- */
+const K_PRICES='ortho-prices-v1', K_SET='ortho-settings-v1';
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let canStore=true;
+try{localStorage.setItem('__probe','1');localStorage.removeItem('__probe')}catch(e){canStore=false}
+let prices=load(K_PRICES,{});
+let settings=Object.assign({margin:30,cintbase:'total',cextbase:'surgeon'},load(K_SET,{}));
+
+/* ---------- helpers ---------- */
+const norm=s=>(s||'').toString().toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').trim();
+const money=n=>{
+  if(n===null||n===undefined||n===''||isNaN(n))return '—';
+  return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+};
+const num=v=>{const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isNaN(n)?0:n};
+const REG=Object.fromEntries(DATA.regions.map(r=>[r.id,r.n]));
+const TYP=Object.fromEntries(DATA.types.map(t=>[t.id,t.n]));
+const PROCS=DATA.procedures;
+const BYID=Object.fromEntries(PROCS.map(p=>[p.id,p]));
+
+function pdata(id){ if(!prices[id]) prices[id]={}; return prices[id]; }
+function isPriced(id){
+  const d=prices[id]; if(!d) return false;
+  return Object.keys(d).some(k=>k!=='note'&&k!=='implantName'&&k!=='patient'&&num(d[k])>0);
+}
+function fieldVal(d,f){ const v=d[f]; return v===undefined?'':v; }
+
+function compute(id){
+  const d=pdata(id);
+  const c=DATA.components;
+  const hosp=c.find(x=>x.k==='hosp').sub;
+  const nights=num(d.nights)||0, hours=num(d.hours)||0;
+  const roomRate=num(d['hosp.room']), orRate=num(d['hosp.or']);
+  const roomTotal=roomRate*(nights>0?nights:1);
+  const orTotal=orRate*(hours>0?hours:1);
+  const drugs=num(d['hosp.drugs']), cons=num(d['hosp.cons']), supp=num(d['hosp.supp']);
+  const pkg=num(d['hosp.pkg']);
+  const hospTotal=pkg+roomTotal+orTotal+drugs+cons+supp;
+  const surgeon=num(d.surgeon), assist=num(d.assist), anes=num(d.anes), nurse=num(d.nurse), implant=num(d.implant);
+  const fees=surgeon+assist+anes+nurse;
+  const extSupp=num(d.extSupp);
+  const beforeComm=hospTotal+extSupp+fees+implant;
+  const baseOf=which=>{
+    if(which==='total')return beforeComm;
+    if(which==='surgeon')return surgeon;
+    if(which==='hosp')return hospTotal;
+    if(which==='fees')return fees;
+    return beforeComm;
+  };
+  const parseComm=(raw,base)=>{
+    if(raw===undefined||raw===null||raw==='')return 0;
+    const s=String(raw).trim();
+    if(s.includes('%')) return baseOf(base)*num(s)/100;
+    return num(s);
+  };
+  const cint=parseComm(d.cint,settings.cintbase);
+  const cext=parseComm(d.cext,settings.cextbase);
+  const total=beforeComm+cint+cext;
+  const price=num(d.price);
+  const hasPrice=price>0;
+  const profit=hasPrice?price-total:null;
+  const profitPct=(hasPrice&&price)?(profit/price*100):null;
+  return {nights,hours,roomRate,orRate,roomTotal,orTotal,drugs,cons,supp,pkg,hospTotal,extSupp,surgeon,assist,anes,nurse,implant,fees,beforeComm,cint,cext,total,price,hasPrice,profit,profitPct,
+    mSynd:num(d.mSynd), mThera:num(d.mThera), mMin:num(d.mMin), mMax:num(d.mMax)};
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    ['proc','dx','set','src'].forEach(t=>document.getElementById('tab-'+t).hidden=(t!==b.dataset.tab));
+    window.scrollTo({top:0});
+  };
+});
+
+/* ---------- procedures ---------- */
+let fRegion='all', fType='all', fq='';
+function buildChips(){
+  const rc=document.getElementById('regionChips');
+  rc.innerHTML='';
+  const all=document.createElement('button');all.className='chip on';all.textContent='كل التخصصات';
+  all.onclick=()=>{fRegion='all';syncChips();renderProcs()};
+  rc.appendChild(all);
+  DATA.regions.forEach(r=>{
+    const n=PROCS.filter(p=>p.r===r.id).length; if(!n)return;
+    const b=document.createElement('button');b.className='chip';b.dataset.r=r.id;
+    b.textContent=r.n+' ('+n+')';
+    b.onclick=()=>{fRegion=r.id;syncChips();renderProcs()};
+    rc.appendChild(b);
+  });
+  const tc=document.getElementById('typeChips');tc.innerHTML='';
+  const at=document.createElement('button');at.className='chip on';at.textContent='كل الأنواع';at.dataset.t='all';
+  at.onclick=()=>{fType='all';syncChips();renderProcs()};tc.appendChild(at);
+  DATA.types.forEach(t=>{
+    const n=PROCS.filter(p=>p.t===t.id).length;if(!n)return;
+    const b=document.createElement('button');b.className='chip';b.dataset.t=t.id;b.textContent=t.n;
+    b.onclick=()=>{fType=t.id;syncChips();renderProcs()};tc.appendChild(b);
+  });
+}
+function syncChips(){
+  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.toggle('on',(c.dataset.r||'all')===fRegion));
+  document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.toggle('on',(c.dataset.t||'all')===fType));
+}
+function matchProc(p,q){
+  if(!q)return true;
+  const hay=norm([p.n,p.e,(p.c||[]).join(' '),(p.d||[]).join(' '),REG[p.r],TYP[p.t]].join(' '));
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
+function renderProcs(){
+  const q=norm(fq);
+  const list=PROCS.filter(p=>(fRegion==='all'||p.r===fRegion)&&(fType==='all'||p.t===fType)&&matchProc(p,q));
+  document.getElementById('procCount').textContent=list.length+' إجراء · '+PROCS.filter(p=>isPriced(p.id)).length+' متسعّر من '+PROCS.length;
+  const box=document.getElementById('procList');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="empty-state">مفيش نتائج. جرّب كلمة تانية أو كود.</div>';return}
+  list.forEach(p=>{
+    const el=document.createElement('button');el.className='card pick';
+    const cpt=(p.c&&p.c.length)?p.c.join(' · '):'—';
+    el.innerHTML='<div class="name">'+p.n+'</div>'+
+      (p.e?'<div class="en">'+p.e+'</div>':'')+
+      '<div class="badges"><span class="b">'+REG[p.r]+'</span><span class="b">'+TYP[p.t]+'</span>'+
+      '<span class="b code">CPT '+cpt+'</span>'+
+      (p.im===2?'<span class="b warn">مستلزم إجباري</span>':p.im===1?'<span class="b">مستلزم اختياري</span>':'')+
+      (DATA.workedExample&&DATA.workedExample.id===p.id?'<span class="b warn">مثال</span>':'')+
+      (isPriced(p.id)?'<span class="b priced">متسعّر</span>':'<span class="b empty">من غير سعر</span>')+
+      '</div>';
+    el.onclick=()=>openProc(p.id);
+    box.appendChild(el);
+  });
+}
+
+/* ---------- detail sheet ---------- */
+const sheet=document.getElementById('detail');
+function closeSheet(){sheet.classList.remove('open');sheet.innerHTML='';document.body.style.overflow=''}
+function openProc(id){
+  const p=BYID[id]; if(!p)return;
+  const d=pdata(id); const calc=compute(id);
+  const subs=DATA.components.find(x=>x.k==='hosp').sub;
+  let html='<div class="bar"><button onclick="closeSheet()">رجوع</button><div class="t">'+p.n+'</div></div>';
+  html+='<div class="sec">';
+  html+='<div style="font-size:17px;font-weight:700">'+p.n+'</div>';
+  if(p.e)html+='<div class="en" style="text-align:left;direction:ltr;color:var(--muted);font-size:12px;margin-top:3px">'+p.e+'</div>';
+  html+='<div class="badges" style="margin-top:8px"><span class="b">'+REG[p.r]+'</span><span class="b">'+TYP[p.t]+'</span>';
+  if(p.c&&p.c.length)p.c.forEach(c=>{html+='<span class="b code">CPT '+c+'</span>'});
+  if(p.v)html+='<span class="b warn">راجع الكود</span>';
+  if(p.im===2)html+='<span class="b warn">مستلزم إجباري</span>';
+  if(p.im===1)html+='<span class="b">مستلزم اختياري</span>';
+  html+='</div>';
+  if(p.d&&p.d.length){
+    html+='<div class="hint">التشخيصات المرتبطة: '+p.d.map(c=>{
+      const dx=DATA.diagnoses.find(x=>x.c===c);
+      return '<span class="dxcode" style="cursor:pointer" onclick="openDx(\''+c+'\')">'+c+'</span>'+(dx?' '+dx.n:'');
+    }).join(' · ')+'</div>';
+  }
+  html+='</div>';
+
+  if(DATA.workedExample&&DATA.workedExample.id===id){
+    html+='<div class="sec" style="background:var(--amberbg);border-color:#f2d9b0"><h3 style="color:#7a4b08">مثالك — '+DATA.workedExample.date+'</h3><div class="hint" style="color:#7a4b08">'+DATA.workedExample.note+'</div></div>';
+  }
+
+  /* tariff */
+  const tiers=DATA.tiers||[];
+  const curTier=d.tier||p.tier||'major';
+  const ti=tiers.find(t=>t.id===curTier)||tiers[0];
+  const PF=prefills(id);
+  html+='<div class="sec"><h3>تعريفة النقابة 2026 <span class="amt">'+money(eff(d,'mOr',PF.mOr)+eff(d,'mSurgeon',PF.mSurgeon)+eff(d,'mAnes',PF.mAnes)+eff(d,'mAssist',PF.mAssist))+'</span></h3>';
+  html+='<div class="row"><label>درجة العملية</label><select id="tierSel" style="border:1px solid var(--line);border-radius:9px;padding:7px;background:#fbfcfb">';
+  tiers.forEach(t=>{html+='<option value="'+t.id+'"'+(t.id===curTier?' selected':'')+'>'+t.n+'</option>'});
+  html+='</select></div>';
+  [['mOr','فتح غرفة العمليات'],['mSurgeon','أتعاب الجراح'],['mAnes','التخدير'],['mAssist','المساعد']].forEach(([k,n])=>{
+    html+='<div class="row"><label>'+n+dchip(d,k,PF[k])+'</label><input type="number" inputmode="decimal" class="fld" data-f="'+k+'" value="'+fieldVal(d,k)+'" placeholder="'+PF[k]+'"><span class="cur">ج.م</span></div>';
+  });
+  html+='<div class="hint">أرقام التعريفة لدرجة «'+(ti.n||'')+'». كل رقم فيها قابل للتعديل، والفرق عن التعريفة بيظهر جنبه.</div>';
+  html+='<div class="hint">درجة العملية دي تقدير مني مبني على اللائحة اللي بعتها: اللائحة بتسعّر بالدرجة، مش رسمي لكل إجراء، ومش كود تأمين.</div>';
+  html+='<button class="btn wide" onclick="applyTariff(\''+id+'\')">حط أرقام التعريفة في الأتعاب</button>';
+  html+='<div class="hint">'+DATA.tariffNote+'</div>';
+  html+='</div>';
+
+  /* price editor */
+  html+='<div class="sec"><h3>باكدج المستشفى <span class="amt" id="t-hosp">'+money(calc.hospTotal)+'</span></h3>';
+  subs.forEach(s=>{
+    if(s.q){
+      html+='<div class="row"><label>'+s.n+'</label><div class="qty">'+
+        '<input type="number" inputmode="decimal" class="fld" data-f="hosp.'+s.k+'" value="'+fieldVal(d,'hosp.'+s.k)+'" placeholder="0">'+
+        '<span class="cur">×</span>'+
+        '<input type="number" inputmode="decimal" class="fld q" data-f="'+(s.q==='nights'?'nights':'hours')+'" value="'+fieldVal(d,s.q)+'" placeholder="1">'+
+        '<span class="cur">'+(s.q==='nights'?'ل.':'س.')+'</span></div></div>';
+    }else{
+      html+='<div class="row"><label>'+s.n+'</label><input type="number" inputmode="decimal" class="fld" data-f="hosp.'+s.k+'" value="'+fieldVal(d,'hosp.'+s.k)+'" placeholder="0"><span class="cur">ج.م</span></div>';
+    }
+  });
+  html+='</div>';
+
+  html+='<div class="sec"><h3>مستلزمات خارجية <span class="amt" id="t-ext">'+money(calc.extSupp)+'</span></h3>';
+  html+='<div class="row"><label>حاجة بفاتورة من شركة برّه المستشفى</label><input type="number" inputmode="decimal" class="fld" data-f="extSupp" value="'+fieldVal(d,'extSupp')+'" placeholder="0"><span class="cur">ج.م</span></div>';
+  html+='<div class="hint">شرائح، مسامير، مفصل، شبكة — أي حاجة بتتشرى من برّه ومش داخلة في حساب المستشفى.</div>';
+  html+='</div>';
+
+  const simple=[['surgeon','أتعاب الجراح'],['assist','أتعاب المساعد'],['anes','التخدير'],['nurse','التمريض']];
+  html+='<div class="sec"><h3>الأتعاب <span class="amt" id="t-fees">'+money(calc.fees)+'</span></h3>';
+  simple.forEach(([k,n])=>{
+    html+='<div class="row"><label>'+n+'</label><input type="number" inputmode="decimal" class="fld" data-f="'+k+'" value="'+fieldVal(d,k)+'" placeholder="0"><span class="cur">ج.م</span></div>';
+  });
+  html+='</div>';
+
+  html+='<div class="sec"><h3>المستلزم الرئيسي</h3>';
+  html+='<div class="row"><label>اسم المستلزم</label><input type="text" class="fld" data-f="implantName" value="'+(d.implantName||'').replace(/"/g,'&quot;')+'" placeholder="مثال: مفصل ركبة — نوع/شركة" style="width:170px"></div>';
+  html+='<div class="row"><label>سعره</label><input type="number" inputmode="decimal" class="fld" data-f="implant" value="'+fieldVal(d,'implant')+'" placeholder="0"><span class="cur">ج.م</span></div>';
+  if(DATA.implantNote&&DATA.implantNote.ids.indexOf(id)>=0){
+    html+='<div class="hint">'+DATA.implantNote.text+' <a class="linkish" href="'+DATA.implantNote.url+'" target="_blank" rel="noopener">المصدر</a></div>';
+  }
+  html+='</div>';
+
+  html+='<div class="sec"><h3>العمولات</h3>';
+  html+='<div class="row"><label>عمولة داخلية</label><input type="text" inputmode="decimal" class="fld" data-f="cint" value="'+fieldVal(d,'cint')+'" placeholder="0"><span class="cur">ج.م</span></div>';
+  html+='<div class="row"><label>عمولة خارجية</label><input type="text" inputmode="decimal" class="fld" data-f="cext" value="'+fieldVal(d,'cext')+'" placeholder="0"><span class="cur">ج.م</span></div>';
+  html+='<div class="hint">تقدر تكتب نسبة وتتحسب على الأساس اللي في تبويب الحساب. العمولات بند داخلي، مش بند في عرض سعر المريض.</div>';
+  html+='</div>';
+
+  html+='<div class="sec"><h3>سعر البيع والربح</h3>';
+  html+='<div class="total"><span>التكلفة قبل العمولات</span><b id="t-before">'+money(calc.beforeComm)+'</b></div>';
+  html+='<div class="total"><span>العمولات</span><span id="t-comm">'+money(calc.cint+calc.cext)+'</span></div>';
+  html+='<div class="total" style="border-top:1px solid var(--line);margin-top:6px"><span>إجمالي التكلفة</span><b id="t-total">'+money(calc.total)+'</b></div>';
+  html+='<div class="row" style="margin-top:10px"><label><b>سعر البيع</b>'+dchip(d,'price',PF.price)+'</label><input type="number" inputmode="decimal" class="fld" data-f="price" value="'+fieldVal(d,'price')+'" placeholder="0" style="font-weight:700"><span class="cur">ج.م</span></div>';
+  html+='<div class="profit" id="t-profit"></div>';
+  html+='<div class="hint" id="t-vs"></div>';
+  html+='</div>';
+
+  html+='<div class="sec"><h3>الحساب بالتفصيل</h3><table class="ledger" id="t-ledger"></table>';
+  html+='<div class="hint">كل بند بتكلفته، وبعده السعر، والباقي ربح. دي الأرقام اللي بتتحسب، مفيش حاجة مخبّية.</div></div>';
+
+  if(p.mkt&&p.mkt.length){
+    const TY={ad:'إعلان طبيب/عيادة',hosp:'باكدج معلن من مستشفى',official:'تعريفة رسمية',lists:'قوائمه'};
+    html+='<div class="sec"><h3>مراجع السوق</h3>';
+    p.mkt.forEach(m=>{
+      const rng=m.b?(money(num(m.a))+' – '+money(num(m.b))):('من '+money(num(m.a)));
+      const srcLink=m.u?('<a class="linkish" href="'+m.u+'" target="_blank" rel="noopener">المصدر</a>'):'<span class="tag">من ملفاته</span>';
+      html+='<div class="row"><label>'+rng+'<div class="tag">'+m.y+' · '+(TY[m.t]||m.t)+' · '+m.s+'</div></label>'+srcLink+'</div>';
+    });
+    const byType={};
+    p.mkt.forEach(m=>{(byType[m.t]=byType[m.t]||[]).push(m)});
+    Object.keys(byType).forEach(t=>{
+      const arr=byType[t];
+      const cnt=arr.reduce((a,x)=>a+(x.n||1),0);
+      if(t==='lists'){
+        html+='<div class="hint">الرقم ده مبني على '+cnt+' قوائم مستشفيات من ملفاته، مش سعر منشور ولا سعر متفق عليه.</div>';
+      }else if(cnt>1){
+        const lo=Math.min(...arr.map(x=>num(x.a)));
+        const hi=Math.max(...arr.map(x=>x.b?num(x.b):num(x.a)));
+        html+='<div class="hint"><b>المدى بين '+cnt+' مصادر ('+(TY[t]||t)+'): '+money(lo)+' – '+money(hi)+'</b></div>';
+      }else{
+        html+='<div class="hint">مصدر واحد بس ('+(TY[t]||t)+') — مش سوق، خده كمؤشر وحده.</div>';
+      }
+    });
+    html+='<div class="hint">'+DATA.marketNote+'</div>';
+    html+='</div>';
+  }
+
+  if(p.his&&p.his.length){
+    html+='<div class="sec"><h3>قوائم أسعاره هو <span class="tag">مرجع منفصل</span></h3>';
+    html+='<div class="hint">دي مش أسعار سوق منشورة ومش أسعار متفق عليها. دي أرقام من ملف قوائم مستشفياته هو. السعر اللي تحت هو اللي هو حاطه — مش سعر تعتمده، والمثال اللي فوق بيوريك إن الحساب بيبدأ من سعر البيع.</div>';
+    p.his.forEach(rid=>{
+      const h=(DATA.hisLists.rows||[]).filter(r=>r.id===rid)[0]; if(!h)return;
+      html+='<div class="hbox">';
+      html+='<div class="row"><label><b>'+h.ar+'</b><div class="tag">'+h.en+'</div><div class="tag">سعره هو</div>'+dchip(d,'his'+h.id,h.closed)+'</label><input type="number" inputmode="decimal" class="fld" data-f="his'+h.id+'" value="'+fieldVal(d,'his'+h.id)+'" placeholder="'+h.closed+'"><span class="cur">ج.م</span></div>';
+      html+='<div class="row"><label>باكدج المستشفى'+dchip(d,'hispkg'+h.id,h.pkg)+'</label><input type="number" inputmode="decimal" class="fld" data-f="hispkg'+h.id+'" value="'+fieldVal(d,'hispkg'+h.id)+'" placeholder="'+(h.pkg||0)+'"><span class="cur">ج.م</span></div>';
+      html+='<div class="row"><label>أساس التكلفة</label><span class="tag">'+(h.basisAr||h.basis||'—')+'</span></div>';
+      if(h.mktmin||h.mktmax) html+='<div class="row"><label>المدى اللي شافه</label><span>'+(h.mktmin?money(h.mktmin):'—')+' – '+(h.mktmax?money(h.mktmax):'—')+'</span></div>';
+      (h.chips||[]).forEach(c=>{html+='<div class="warn">'+c+'</div>'});
+      if(h.implantDet) html+='<div class="hint">تقدير المستلزم جوّه رقم الباكدج: '+h.implantDet+'</div>';
+      const hc=eff(d,'his'+h.id,h.closed), hp=eff(d,'hispkg'+h.id,h.pkg||0);
+      if(hp) html+='<div class="hint">الفرق بين سعره وباكدج المستشفى بتاعه: '+money(hc-hp)+' ج.م ('+((hc-hp)/hc*100).toFixed(1)+'% من سعره).</div>';
+      if(h.note) html+='<div class="hint">'+h.note+'</div>';
+      html+='<div class="btnrow" style="margin:8px 0 0"><button class="btn" onclick="useHis('+h.id+')">استخدم سعره كسعر بيع</button></div>';
+      html+='</div>';
+    });
+    html+='<div class="hint">'+DATA.hisLists.rule+'</div>';
+    html+='</div>';
+  }
+
+  const R23=a2023(p), T=DATA.tiers.filter(x=>x.id===(p.tier||'mid'))[0]||{};
+  const synd=T.or+T.surgeon+T.anes+(T.assist||0);
+  html+='<div class="sec"><h3>مراجع التعريفة</h3>';
+  html+='<div class="row"><label>نقابة الأطباء 2026</label><input type="number" inputmode="decimal" class="fld" data-f="mSynd" value="'+fieldVal(d,'mSynd')+'" placeholder="'+synd+'"><span class="cur">ج.م</span></div>';
+  html+='<div class="hint">إجمالي تعريفة النقابة 2026 للدرجة «'+(T.n||'')+'» = '+money(synd)+' ج.م (فتح '+money(T.or)+' + جراح '+money(T.surgeon)+' + تخدير '+money(T.anes)+(T.assist?' + مساعد '+money(T.assist):'')+').</div>';
+  html+='<div class="row"><label>مؤسسة 2023 (مرجع)</label><input type="number" inputmode="decimal" class="fld" data-f="mThera" value="'+fieldVal(d,'mThera')+'" placeholder="'+(R23.pk['جناح']||'—')+'"><span class="cur">ج.م</span></div>';
+  if(R23.pk['جناح']){
+    html+='<div class="hint">مؤسسة العلاجية 2023 — درجة «'+R23.grade+'»: باكدج جناح '+money(R23.pk['جناح'])+' · أولى '+(R23.pk['أولى']?money(R23.pk['أولى']):'—')+' · ثانية '+(R23.pk['ثانية']?money(R23.pk['ثانية']):'—')+(R23.care?' · رعاية/يوم '+money(R23.care):'')+'. دي أسعار 2023، مرجع تاريخي مش سعر النهاردة.</div>';
+    html+='<div class="btnrow"><button class="btn" onclick="fill2023(\''+id+'\')">املأ مرجع مؤسسة 2023</button></div>';
+  }
+  html+='<div class="row"><label>سعرك المرجعي: من</label><input type="number" inputmode="decimal" class="fld" data-f="mMin" value="'+fieldVal(d,'mMin')+'" placeholder="—"><span class="cur">ج.م</span></div>';
+  html+='<div class="row"><label>سعرك المرجعي: إلى</label><input type="number" inputmode="decimal" class="fld" data-f="mMax" value="'+fieldVal(d,'mMax')+'" placeholder="—"><span class="cur">ج.م</span></div>';
+  html+='<div class="hint">الخانات دي فاضية لحد ما توصل التعريفة. المرجع السوقي بيتحط من إعلانات المستشفيات بعد التأكد منها.</div>';
+  html+='</div>';
+
+  html+='<div class="sec"><h3>ملاحظات</h3><textarea class="fld" data-f="note" rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fbfcfb" placeholder="أي تفاصيل: نوع الشريحة، عدد الفريق، ظروف خاصة">'+(d.note||'')+'</textarea></div>';
+
+  html+='<div class="btnrow"><button class="btn" onclick="resetCard(\''+id+'\')">رجّع الافتراضي</button><button class="btn" onclick="copyFrom(\''+id+'\')">نسخ أسعار من إجراء مشابه</button><button class="btn" onclick="clearProc(\''+id+'\')">مسح أسعار الإجراء</button><button class="btn primary" onclick="printQuote(\''+id+'\')">طباعة عرض سعر</button></div>';
+  html+='<div class="sec printonly" id="printBox"></div>';
+
+  sheet.innerHTML=html;
+  sheet.classList.add('open');
+  document.body.style.overflow='hidden';
+  sheet.querySelectorAll('.fld').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const f=inp.dataset.f;
+      if(!prices[id])prices[id]={};
+      prices[id][f]=inp.value;
+      save(K_PRICES,prices);
+      refreshTotals(id);
+    });
+  });
+  paintLedger(id); paintProfit(id); marketVs(id);
+}
+
+/* ---- القيم الافتراضية والفرق ---- */
+function prefills(id){
+  const p=BYID[id], d=pdata(id);
+  const t=DATA.tiers.filter(x=>x.id===(d.tier||p.tier||'major'))[0]||DATA.tiers[0];
+  const r=a2023(p);
+  const h=(p.his||[]).map(rid=>DATA.hisLists.rows.filter(x=>x.id===rid)[0]).filter(Boolean)[0];
+  return {mOr:t.or,mSurgeon:t.surgeon,mAnes:t.anes,mAssist:t.assist,mThera:r.pk['جناح']||0,
+          price:h?h.closed:0,'hosp.pkg':h?h.pkg:0};
+}
+function eff(d,f,pf){ const v=d[f]; return (v===undefined||v==='')?pf:num(v); }
+function dchip(d,f,pf){
+  const v=d[f]; if(v===undefined||v===''||!pf) return '';
+  const delta=num(v)-pf;
+  if(!delta) return '<div class="tag">زي الافتراضي</div>';
+  return '<div class="tag" style="color:'+(delta>0?'var(--teal)':'var(--red)')+'">'+(delta>0?'+':'')+money(delta)+' عن الافتراضي</div>';
+}
+function resetCard(id){
+  if(!confirm('ترجّع كل خانات الإجراء للقيم الافتراضية؟ أي رقم إنت كتبته هيتمسح.'))return;
+  const pf=prefills(id);
+  prices[id]={};
+  Object.keys(pf).forEach(k=>{ if(pf[k]) prices[id][k]=pf[k]; });
+  save(K_PRICES,prices); openProc(id); renderProcs();
+}
+/* ---- مرجع 2023 (مؤسسة العلاجية) ---- */
+function grade2023(p){
+  const t=p.tier||'mid';
+  if(t==='simple'||t==='minor') return 'صغرى';
+  if(t==='mid') return 'متوسطة';
+  return 'كبرى وما فوقها';
+}
+function a2023(p){
+  const g=grade2023(p), a=DATA.anchor2023;
+  const pk={};
+  a.packages.forEach(r=>{ if(r.grade===g) pk[r.cls]=r.p });
+  const gradeShort=g.replace(' وما فوقها','');
+  const careRow=a.care.filter(r=>r.grade===gradeShort)[0];
+  return {grade:g,pk:pk,care:careRow?careRow.p:0};
+}
+function useHis(rowId){
+  const h=(DATA.hisLists.rows||[]).filter(r=>r.id===rowId)[0]; if(!h)return;
+  const p=BYDATA(h); if(!p)return;
+  const d=prices[p.id]||{};
+  prices[p.id]=d; d.price=eff(d,'his'+h.id,h.closed);
+  const hp=eff(d,'hispkg'+h.id,h.pkg||0);
+  if(hp&&!num(d['hosp.pkg'])) d['hosp.pkg']=hp;
+  save(K_PRICES,prices); openProc(p.id); renderProcs();
+}
+function BYDATA(h){ return (h.procs||[]).map(id=>BYID[id]).filter(Boolean)[0]; }
+function fill2023(id){
+  const p=BYID[id], d=pdata(id), r=a2023(p);
+  if(!r.pk['جناح']) return;
+  prices[id]=prices[id]||{}; prices[id].mThera=r.pk['جناح'];
+  save(K_PRICES,prices); openProc(id); renderProcs();
+}
+function paintLedger(id){
+  const c=compute(id);
+  const el=sheet.querySelector('#t-ledger'); if(!el)return;
+  const rows=[
+    ['باكدج المستشفى (إجمالي)',c.pkg],
+    ['إقامة',c.roomTotal],
+    ['فتح غرفة العمليات',c.orTotal],
+    ['أدوية',c.drugs],
+    ['مستهلكات',c.cons],
+    ['مستلزمات المستشفى',c.supp],
+    ['مستلزمات خارجية',c.extSupp],
+    ['أتعاب الجراح',c.surgeon],
+    ['أتعاب المساعد',c.assist],
+    ['التخدير',c.anes],
+    ['التمريض',c.nurse],
+    ['المستلزم الرئيسي',c.implant],
+    ['عمولة داخلية',c.cint],
+    ['عمولة خارجية',c.cext]
+  ];
+  let h='';
+  rows.forEach(([n,v])=>{ h+='<tr class="'+(v?'':'z')+'"><td>'+n+'</td><td class="num">'+money(v)+'</td></tr>'; });
+  h+='<tr class="sub"><td>إجمالي التكلفة</td><td class="num">'+money(c.total)+'</td></tr>';
+  h+='<tr class="sub"><td>سعر البيع</td><td class="num">'+(c.hasPrice?money(c.price):'—')+'</td></tr>';
+  if(c.hasPrice) h+='<tr class="'+(c.profit<0?'neg':'pos')+'"><td>الربح'+(c.profit<0?' (خسارة)':'')+'</td><td class="num">'+money(c.profit)+' · '+c.profitPct.toFixed(1)+'%</td></tr>';
+  el.innerHTML=h;
+}
+function paintProfit(id){
+  const c=compute(id);
+  const el=sheet.querySelector('#t-profit'); if(!el)return;
+  if(!c.hasPrice){
+    el.className='profit';
+    el.innerHTML='<span>لسه مفيش سعر بيع. التكلفة الحالية '+money(c.total)+' ج.م — دي أقل سعر بيغطي التكلفة.</span>';
+    return;
+  }
+  const p=c.profit;
+  if(p<0){
+    el.className='profit neg';
+    el.innerHTML='<b>خسارة '+money(Math.abs(p))+' ج.م</b><span>السعر أقل من التكلفة بـ'+money(Math.abs(p))+' ج.م ('+Math.abs(c.profitPct).toFixed(1)+'% من السعر).</span>';
+  }else{
+    el.className='profit pos';
+    el.innerHTML='<b>الربح '+money(p)+' ج.م</b><span>'+c.profitPct.toFixed(1)+'% من سعر البيع</span>';
+  }
+}
+function marketVs(id){
+  const d=pdata(id), c=compute(id);
+  const mn=num(d.mMin), mx=num(d.mMax);
+  const el=sheet.querySelector('#t-vs'); if(!el)return;
+  if(!mn&&!mx){el.textContent='';return}
+  const lo=mn||0, hi=mx||Infinity;
+  const p=c.hasPrice?c.price:c.total;
+  const what=c.hasPrice?'سعرك':'تكلفتك';
+  let verdict;
+  if(p<lo) verdict=what+' أقل من السوق بـ'+money(lo-p)+' ج.م';
+  else if(p>hi) verdict=what+' أعلى من السوق بـ'+money(p-hi)+' ج.م';
+  else verdict=what+' داخل نطاق السوق';
+  el.textContent='السوق: '+money(lo)+(mx?' – '+money(mx):' فأكثر')+' · '+verdict;
+}
+function refreshTotals(id){
+  const c=compute(id);
+  const set=(sel,v)=>{const el=sheet.querySelector(sel);if(el)el.textContent=v};
+  set('#t-hosp',money(c.hospTotal));
+  set('#t-ext',money(c.extSupp));
+  set('#t-fees',money(c.fees));
+  set('#t-before',money(c.beforeComm));
+  set('#t-comm',money(c.cint+c.cext));
+  set('#t-total',money(c.total));
+  paintProfit(id);
+  marketVs(id);
+}
+function tariffLine(t){
+  if(!t)return '';
+  return 'فتح غرفة العمليات '+money(t.or)+' · أتعاب الجراح '+money(t.surgeon)+' · تخدير '+money(t.anes)+(t.assist?' · مساعد '+money(t.assist):'');
+}
+function applyTariff(id){
+  const sel=document.getElementById('tierSel');
+  const tid=sel?sel.value:(BYID[id].tier||'major');
+  const t=DATA.tiers.find(x=>x.id===tid); if(!t)return;
+  if(!prices[id])prices[id]={};
+  const d=prices[id];
+  d.tier=tid;
+  d['hosp.or']=eff(d,'mOr',t.or); d.surgeon=eff(d,'mSurgeon',t.surgeon); d.anes=eff(d,'mAnes',t.anes);
+  const asst=eff(d,'mAssist',t.assist); if(asst>0)d.assist=asst;
+  if(!num(d['hosp.room']))d['hosp.room']=(DATA.stay&&DATA.stay.room)||'';
+  save(K_PRICES,prices);
+  openProc(id);
+  renderProcs();
+}
+function clearProc(id){
+  if(!confirm('تمسح أسعار الإجراء ده؟'))return;
+  delete prices[id];save(K_PRICES,prices);openProc(id);renderProcs();
+}
+function copyFrom(id){
+  const opts=PROCS.filter(p=>p.id!==id).map(p=>p.n).slice(0,400);
+  const ans=prompt('اكتب اسم الإجراء اللي عايز تنقل منه أسعاره:');
+  if(!ans)return;
+  const q=norm(ans);
+  const hit=PROCS.filter(p=>p.id!==id&&norm(p.n).includes(q))[0];
+  if(!hit){alert('مفيش إجراء بالاسم ده.');return}
+  prices[id]=Object.assign({},prices[hit.id]||{});
+  save(K_PRICES,prices);openProc(id);renderProcs();
+}
+function printQuote(id){
+  const p=BYID[id],c=compute(id),d=pdata(id);
+  const box=document.getElementById('printBox');
+  const lines=[
+    ['باكدج المستشفى',c.pkg],['إقامة',c.roomTotal],['فتح غرفة العمليات',c.orTotal],['أدوية',c.drugs],['مستهلكات',c.cons],['مستلزمات المستشفى',c.supp],
+    ['مستلزمات خارجية',c.extSupp],
+    ['أتعاب الجراح',c.surgeon],['أتعاب المساعد',c.assist],['التخدير',c.anes],['التمريض',c.nurse],
+    ['المستلزم الرئيسي'+(d.implantName?' ('+d.implantName+')':''),c.implant]
+  ].filter(x=>x[1]>0);
+  let t='<h3>عرض سعر</h3><p>'+p.n+' — '+new Date().toLocaleDateString('ar-EG')+'</p><table style="width:100%;font-size:13px;border-collapse:collapse">';
+  lines.forEach(([n,v])=>{t+='<tr><td style="padding:6px;border-bottom:1px solid #eee">'+n+'</td><td style="padding:6px;border-bottom:1px solid #eee;text-align:left">'+money(v)+' ج.م</td></tr>'});
+  t+='<tr><td style="padding:8px;font-weight:700">'+(c.hasPrice?'السعر':'الإجمالي')+'</td><td style="padding:8px;font-weight:700;text-align:left">'+money(c.hasPrice?c.price:c.total)+' ج.م</td></tr></table>';
+  t+='<p style="font-size:12px;color:#555">الأسعار تقديرية وتتأكد بعد الفحص. المستلزم حسب النوع المتاح.</p>';
+  box.innerHTML=t;
+  window.print();
+}
+
+/* ---------- diagnoses ---------- */
+function openDx(code){
+  const dx=DATA.diagnoses.find(x=>x.c===code); if(!dx)return;
+  let html='<div class="bar"><button onclick="closeSheet()">رجوع</button><div class="t">'+code+'</div></div>';
+  html+='<div class="sec"><div style="font-size:17px;font-weight:700">'+dx.n+'</div><div class="badges" style="margin-top:8px"><span class="b code">ICD-10 '+code+'</span></div></div>';
+  html+='<div class="sec"><h3>الإجراءات المرتبطة</h3>';
+  (dx.p||[]).forEach(id=>{
+    const p=BYID[id];if(!p)return;
+    const c=compute(id);
+    html+='<div class="row" style="cursor:pointer" onclick="openProc(\''+id+'\')"><label><b>'+p.n+'</b><div class="tag">'+(p.c&&p.c.length?'CPT '+p.c.join(' · '):'كود محلي')+'</div></label><span class="pill">'+(c.hasPrice?money(c.price)+' ج.م':(isPriced(id)?money(c.total)+' ج.م':'من غير سعر'))+'</span></div>';
+  });
+  html+='</div>';
+  sheet.innerHTML=html;sheet.classList.add('open');document.body.style.overflow='hidden';
+}
+function renderDx(){
+  const q=norm(document.getElementById('qd').value);
+  const list=DATA.diagnoses.filter(d=>!q||norm(d.c+' '+d.n).includes(q)||q.split(/\s+/).every(w=>norm(d.n).includes(w)));
+  document.getElementById('dxCount').textContent=list.length+' تشخيص';
+  const box=document.getElementById('dxList');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="empty-state">مفيش نتائج.</div>';return}
+  list.forEach(d=>{
+    const el=document.createElement('button');el.className='card pick';
+    el.innerHTML='<div class="dxrow"><span class="dxcode">'+d.c+'</span><div class="name" style="font-weight:600">'+d.n+'</div></div>';
+    el.onclick=()=>openDx(d.c);
+    box.appendChild(el);
+  });
+}
+
+/* ---------- settings ---------- */
+function bindSettings(){
+  const a=document.getElementById('s-cintbase');a.value=settings.cintbase;
+  a.onchange=()=>{settings.cintbase=a.value;save(K_SET,settings)};
+  const b=document.getElementById('s-cextbase');b.value=settings.cextbase;
+  b.onchange=()=>{settings.cextbase=b.value;save(K_SET,settings)};
+  document.getElementById('btn-export').onclick=()=>{
+    const blob=new Blob([JSON.stringify({prices,settings,exported:new Date().toISOString()},null,1)],{type:'application/json'});
+    const a2=document.createElement('a');a2.href=URL.createObjectURL(blob);a2.download='ortho-prices-backup.json';a2.click();
+  };
+  document.getElementById('btn-import').onclick=()=>document.getElementById('fileImport').click();
+  document.getElementById('fileImport').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.prices){prices=j.prices;save(K_PRICES,prices)}if(j.settings){settings=Object.assign(settings,j.settings);save(K_SET,settings);bindSettings()}renderProcs();alert('تم الاسترجاع.')}catch(err){alert('الملف مش مقروء.')}};
+    r.readAsText(f);
+  };
+  document.getElementById('btn-reset').onclick=()=>{
+    if(!confirm('تمسح كل الأسعار اللي دخلتها؟'))return;
+    prices={};save(K_PRICES,prices);renderProcs();alert('اتمسحت.');
+  };
+  const bt=document.getElementById('btn-text'), bb=document.getElementById('backupBox'), br=document.getElementById('btn-restore');
+  bt.onclick=()=>{
+    const show=bb.style.display==='none';
+    if(show){bb.value=JSON.stringify({prices,settings,exported:new Date().toISOString()},null,1);bb.style.display='block';br.style.display='block';bb.focus();bb.select()}
+    else{bb.style.display='none';br.style.display='none'}
+  };
+  br.onclick=()=>{
+    try{
+      const j=JSON.parse(bb.value);
+      if(j.prices){prices=j.prices;save(K_PRICES,prices)}
+      if(j.settings){settings=Object.assign(settings,j.settings);save(K_SET,settings);bindSettings()}
+      renderProcs();alert('تم الاسترجاع.')
+    }catch(e){alert('النص مش مقروء.')}
+  };
+  if(!canStore){
+    const w=document.getElementById('storeWarn');
+    w.style.display='block';
+    w.textContent='الجهاز/المتصفح ده مش بيسمح بالحفظ التلقائي (زي ما بيحصل لما الصفحة تفتح جوه عارض). الشغل شغال عادي، بس اعمل «نسخة نصية» قبل ما تقفل الصفحة وارجعها بعدين بالاسترجاع.';
+  }
+  document.getElementById('saveInfo').textContent='عدد الإجراءات المتسعّرة: '+PROCS.filter(p=>isPriced(p.id)).length+' من '+PROCS.length;
+}
+
+function renderSources(){
+  const tt=document.getElementById('tierTable');
+  if(tt&&DATA.tiers){
+    let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">الدرجة</th><th>فتح غرفة</th><th>الجراح</th><th>تخدير</th><th>مساعد</th></tr>';
+    DATA.tiers.forEach(t=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+t.n+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(t.or)+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(t.surgeon)+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(t.anes)+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+(t.assist?money(t.assist):'—')+'</td></tr>'});
+    tt.innerHTML=h;
+  }
+  const st=document.getElementById('stayTable');
+  if(st&&DATA.stay){
+    const s=DATA.stay;
+    const rows=[['غرفة مفردة (تعاقد)','الليلة',s.room],['رعاية مركزة','الليلة',s.icu],['رعاية بغرفة مستقلة','الليلة',s.icuPrivate],['حضانة عادية','الليلة',s.nursery],['خدمات تمريضية','اليوم',s.nurse],['إشراف طبيب مقيم','اليوم',s.resident],['زيارة استشاري (جراحي)','الزيارة',s.consultant]];
+    let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">البند</th><th>الوحدة</th><th>السعر</th></tr>';
+    rows.forEach(r=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+r[0]+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+r[1]+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(r[2])+'</td></tr>'});
+    st.innerHTML=h;
+  }
+  const ct=document.getElementById('clinicTable');
+  if(ct&&DATA.clinicItems){
+    let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">البند</th><th>الكود</th><th>السعر</th></tr>';
+    DATA.clinicItems.forEach(c=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+c.n+'</td><td style="text-align:center;border-top:1px solid #eef1f0" class="dxcode">'+c.code+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(c.p)+'</td></tr>'});
+    ct.innerHTML=h;
+  }
+  const a=DATA.anchor2023;
+  if(a){
+    const pk=document.getElementById('a23pkg');
+    if(pk){
+      let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">الغرفة</th><th>الدرجة</th><th>السعر</th></tr>';
+      a.packages.forEach(r=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+r.cls+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+r.grade+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(r.p)+'</td></tr>'});
+      pk.innerHTML=h;
+    }
+    const rm=document.getElementById('a23room');
+    if(rm){
+      let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">الغرفة</th><th>الليلة</th></tr>';
+      a.room.forEach(r=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+r.n+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(r.p)+'</td></tr>'});
+      rm.innerHTML=h;
+    }
+    const cr=document.getElementById('a23care');
+    if(cr){
+      let h='<tr style="background:#f2f6f4"><th style="text-align:right;padding:5px">الدرجة</th><th>اليوم</th></tr>';
+      a.care.forEach(r=>{h+='<tr><td style="padding:5px;border-top:1px solid #eef1f0">'+r.grade+'</td><td style="text-align:center;border-top:1px solid #eef1f0">'+money(r.p)+'</td></tr>'});
+      cr.innerHTML=h;
+    }
+  }
+  const mk=document.getElementById('mktList');
+  if(mk){
+    const withMkt=PROCS.filter(p=>p.mkt&&p.mkt.some(m=>m.t!=='lists')).length;
+    const withHis=PROCS.filter(p=>p.his&&p.his.length).length;
+    mk.innerHTML='<li><b>'+withMkt+' من '+PROCS.length+'</b> إجراء عندهم رقم منشور بلينك، و<b>'+withHis+'</b> عندهم كمان أرقام من قوائمه هو. الباقي فاضي، وده مقصود: مفيش رقم بدون لينك أو قائمة وراه.</li>'+
+      '<li>كل الأرقام من صفحات أطباء وعيادات (2025–2026). مفيش باكدج معلن من مستشفى ولا تعريفة رسمية بينهم.</li>'+
+      '<li>أي إجراء عنده مصدر واحد مكتوب عليه «مصدر واحد بس — مش سوق».</li>'+
+      '<li><b>طبقة قوائمه هو:</b> '+(DATA.hisLists?DATA.hisLists.rows.length:0)+' إجراء من ملف قوائم مستشفياته، متعلمة باسمه في كل إجراء. الرقم اللي فيها هو اللي هو حاطه، ومش سعر متفق عليه. الملف ده مفيهوش أكواد ICD-10 ولا CPT، والأسماء الإنجليزية ترجمة.</li>'+
+      '<li>الطبقات التلاتة منفصلة وما بتدمجش: تعريفة رسمية بسنتها · إعلان طبيب/عيادة بلينكه · قوائمه هو. مفيش رقم مركب من أكتر من طبقة.</li>';
+  }
+}
+
+/* ---------- boot ---------- */
+document.getElementById('q').addEventListener('input',e=>{fq=e.target.value;renderProcs()});
+document.getElementById('qd').addEventListener('input',renderDx);
+(function seedExample(){
+  try{
+    if(localStorage.getItem('ortho_seed_v1'))return;
+    const ex=DATA.workedExample; if(!ex)return;
+    if(!prices[ex.id]||!Object.keys(prices[ex.id]).length){ prices[ex.id]=Object.assign({},ex.fields); save(K_PRICES,prices); }
+    localStorage.setItem('ortho_seed_v1','1');
+  }catch(e){}
+})();
+buildChips();renderProcs();renderDx();bindSettings();renderSources();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>

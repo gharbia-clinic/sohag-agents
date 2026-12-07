@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الوكلاء — عيادات د. سيد غربية</title>
+<meta name="description" content="لوحة وكلاء العيادة: الفريق الشغال فعلاً، ووكلاء مراكز سوهاج المخططين، وتغطية المراكز بالعيادة.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --bg:#0a0d12;
+  --panel:#111621;
+  --panel2:#161d2a;
+  --line:#222b3c;
+  --line2:#2c3852;
+  --txt:#e9eef7;
+  --mut:#8b95a7;
+  --gold:#e8b04b;
+  --mint:#7cf0c8;
+  --red:#ef7a7a;
+  --r:14px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 400px at 80% -120px, #16203a 0%, transparent 70%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:24px;
+}
+a{color:var(--mint)}
+button{font-family:inherit}
+
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px 12px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#0e131c 0%,rgba(10,13,18,.9) 100%);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:26px;height:26px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(232,176,75,.45))}
+.brand-txt{min-width:0}
+.brand h1{margin:0;font-size:16px;letter-spacing:.2px}
+.brand p{margin:0;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;color:var(--mint);
+  border:1px solid #1f3b36;background:#0d1a18;
+  border-radius:999px;padding:5px 10px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+main{max-width:1040px;margin:0 auto;padding:14px 14px 0}
+
+/* ---------- kpis ---------- */
+.kpis{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;
+}
+.kpi{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 12px;
+}
+.kpi .v{font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11.5px;color:var(--mut);margin-top:2px}
+.kpi.gold .v{color:var(--gold)}
+.kpi.mint .v{color:var(--mint)}
+.kpi.dim .v{color:#aab4c6}
+
+/* ---------- panels ---------- */
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:14px 14px 16px;margin-bottom:14px;
+}
+.sec-head{margin-bottom:12px}
+.sec-head h2{margin:0;font-size:16.5px}
+.sec-head p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+
+/* ---------- pixel floor ---------- */
+.floor{
+  background:
+    linear-gradient(180deg,#121824 0%,#0f141e 100%);
+  border-color:var(--line2);
+  overflow:hidden;
+}
+.zone{margin-top:14px}
+.zone-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  border-bottom:1px dashed var(--line2);padding-bottom:6px;margin-bottom:10px;
+}
+.zone-title{font-size:13px;color:#cfd8e6}
+.zone-count{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+.desks{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+.desks-sm{grid-template-columns:repeat(3,1fr);gap:6px}
+
+.desk{
+  appearance:none;background:transparent;border:1px solid transparent;
+  border-radius:12px;padding:6px 2px 7px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--txt);transition:background .15s,border-color .15s,transform .12s;
+}
+.desk:hover,.desk:focus-visible{background:var(--panel2);border-color:var(--line2);outline:none}
+.desk:active{transform:translateY(1px)}
+.desk svg{width:100%;max-width:92px;height:auto;display:block}
+.desk .nm{font-size:12px;line-height:1.25;text-align:center}
+.desk .mt{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:center;line-height:1.3}
+.desk-sm svg{max-width:84px}
+.desk-sm .nm{font-size:11px}
+.desk-sm .mt{font-size:9.5px}
+
+.desk.dim{border-style:dashed;border-color:#1e2636}
+.desk.dim svg{opacity:.5;filter:saturate(.28)}
+.desk.dim .nm{color:#aeb8c8}
+.desk.on svg{filter:drop-shadow(0 4px 14px rgba(124,240,200,.12))}
+.badge{
+  font-size:9.5px;border-radius:999px;padding:1px 7px;border:1px solid;
+  line-height:1.5;display:inline-block;white-space:nowrap;
+}
+.badge.plan{color:#93a1b8;border-color:#2b3648;background:#151c28}
+.badge.wait{color:#8fa0bd;border-color:#2a3448;background:#101724;border-style:dashed}
+.badge.live{color:#0d1a18;background:var(--mint);border-color:var(--mint)}
+.badge.clinic{color:#2a1f06;background:var(--gold);border-color:var(--gold)}
+
+/* ---------- team list ---------- */
+.team-list{display:grid;grid-template-columns:1fr;gap:8px}
+.card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;display:flex;gap:10px;align-items:flex-start;
+}
+.card .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:0 0 auto}
+.dot.live{background:var(--mint);box-shadow:0 0 8px rgba(124,240,200,.7)}
+.dot.done{background:#5f6b80}
+.dot.hold{background:var(--gold)}
+.card .body{min-width:0;flex:1}
+.card .row1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-size:13.5px;font-weight:700}
+.card .st{font-size:10.5px;color:var(--mut);white-space:nowrap}
+.card .job{font-size:11px;color:var(--gold);margin-top:1px}
+.card .did{font-size:12px;color:#c6cfdd;margin-top:3px}
+.card .last{font-size:10.5px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* ---------- coverage ---------- */
+.cov-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lg{font-size:10.5px;color:var(--mut);display:inline-flex;align-items:center;gap:4px}
+.lg::before{content:"";width:8px;height:8px;border-radius:2px;display:inline-block}
+.lg-on::before{background:var(--gold)}
+.lg-off::before{background:#2b3648}
+.lg-plan::before{background:transparent;border:1px solid #56637c}
+
+.cov{display:flex;flex-direction:column;gap:6px}
+.cov-row{
+  display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:9px 11px;cursor:pointer;text-align:right;color:var(--txt);width:100%;
+  appearance:none;font-family:inherit;
+}
+.cov-row:hover,.cov-row:focus-visible{border-color:var(--line2);outline:none}
+.cov-row .nm{font-size:13.5px;font-weight:600;justify-self:start}
+.cov-row .pop{font-size:12px;color:#b9c3d3;font-variant-numeric:tabular-nums;justify-self:end}
+.cov-row .bar{grid-column:1 / -1;height:6px;border-radius:3px;background:#1a2231;overflow:hidden}
+.cov-row .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f7f6a,#7cf0c8)}
+.cov-row.has-clinic .bar i{background:linear-gradient(90deg,#8a6520,#e8b04b)}
+.cov-row .tags{grid-column:1 / -1;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-start}
+.cov-row .share{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums;align-self:center}
+.desk .mt2{display:block;font-size:9.5px;color:#9fb0c8;line-height:1.3;margin-top:2px;white-space:nowrap}
+.facts{display:grid;gap:8px;margin:12px 0}.fact{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#10151f}.fact > b{display:block;font-size:20px;color:#e8b04b}.fact > span{font-size:12px;color:#c4cddb;display:block}.fact a{font-size:11px;color:#7cf0c8}
+.cov-note{font-size:11.5px;color:var(--mut);margin:10px 0 0}
+
+/* ---------- steps ---------- */
+.steps{margin:0;padding-inline-start:18px;font-size:13px;color:#cfd8e6}
+.steps li{margin-bottom:8px}
+.steps b{color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer{padding:6px 4px 24px;color:var(--mut);font-size:11px}
+footer .src{margin:6px 0}
+
+/* ---------- sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(2px)}
+.sheet{
+  position:relative;width:100%;max-width:520px;max-height:82vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--line2);border-bottom:none;
+  border-radius:18px 18px 0 0;padding:18px 18px 26px;
+  box-shadow:0 -20px 60px rgba(0,0,0,.6);
+  animation:up .18s ease-out;
+}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-x{
+  position:absolute;inset-inline-start:14px;top:12px;width:30px;height:30px;
+  border-radius:50%;border:1px solid var(--line2);background:#0d121b;color:var(--txt);
+  font-size:18px;line-height:1;cursor:pointer;
+}
+.sheet h3{margin:0 0 2px;font-size:17px}
+.sheet .sub{color:var(--mut);font-size:12px;margin:0 0 12px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 12px;font-size:13px}
+.sheet dt{color:var(--mut);font-size:12px}
+.sheet dd{margin:0}
+.sheet .note{font-size:12.5px;color:#c6cfdd;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sheet .art{display:flex;justify-content:center;margin:2px 0 10px}
+.sheet .art svg{width:150px;height:auto}
+
+@media (min-width:560px){
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .desks{grid-template-columns:repeat(5,1fr)}
+  .desks-sm{grid-template-columns:repeat(6,1fr)}
+  .team-list{grid-template-columns:1fr 1fr}
+}
+@media (min-width:860px){
+  main{padding:20px 20px 0}
+  .panel{padding:18px}
+  .desks{grid-template-columns:repeat(5,1fr)}
+  .desks-sm{grid-template-columns:repeat(6,1fr)}
+  .desk svg{max-width:104px}
+  .desk-sm svg{max-width:82px}
+  .cov{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <rect x="6" y="2" width="4" height="12" fill="#e8b04b"/>
+      <rect x="2" y="6" width="12" height="4" fill="#e8b04b"/>
+    </svg>
+    <div class="brand-txt">
+      <h1>لوحة الوكلاء</h1>
+      <p>عيادات د. سيد غربية · سوهاج</p>
+    </div>
+  </div>
+  <div class="clock" id="clock" aria-live="off">—</div>
+</header>
+
+<main>
+
+  <section class="kpis" id="kpis" aria-label="الأرقام الأساسية"></section>
+
+  <section class="panel floor" aria-labelledby="floor-h">
+    <div class="sec-head">
+      <h2 id="floor-h">الدور</h2>
+      <p>كل مكتب وكيل. اللي شغال نوره مفتوح، واللي لسه مخطط مكتوب عليه مخطط.</p>
+    </div>
+
+    <div class="zone">
+      <div class="zone-head">
+        <span class="zone-title">الفريق الشغال</span>
+        <span class="zone-count" id="team-count"></span>
+      </div>
+      <div class="desks" id="desks-team"></div>
+    </div>
+
+    <div class="zone">
+      <div class="zone-head">
+        <span class="zone-title">وكلاء المراكز</span>
+        <span class="zone-count" id="dist-count"></span>
+      </div>
+      <div class="desks desks-sm" id="desks-dist"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="team-h">
+    <div class="sec-head">
+      <h2 id="team-h">مين شغال فعلاً</h2>
+      <p>اللي سلّم شغل بيتكتب اللي سلّمه. مفيش أسماء ولا أرقام موظفين متخيلة.</p>
+    </div>
+    <div class="team-list" id="team-list"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="cov-h">
+    <div class="sec-head">
+      <h2 id="cov-h">تغطية مراكز سوهاج</h2>
+      <p>12 مركز. العيادة في مركز واحد. مفيش وكيل شغال في أي مركز لسه، والأرقام دي من تحليل المراكز.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b><span dir="ltr">8.5%</span></b><span>خشونة الركبة عند الكبار في الريف المصري (الستات <span dir="ltr">10.9%</span>، الرجال <span dir="ltr">6.1%</span>)</span><a href="https://link.springer.com/article/10.1186/s43166-025-00325-5" target="_blank" rel="noopener">المصدر: الإرشادات المصرية لخشونة الركبة، 2025</a></div>
+      <div class="fact"><b><span dir="ltr">42.8%</span> مقابل <span dir="ltr">23%</span></b><span>أسر ريفية بتروح عيادة خاصة أول حاجة، مقابل عيادة خارجية في مستشفى حكومي. الدراسة في ريف الجيزة، مش سوهاج.</span><a href="https://doi.org/10.1016/j.jegh.2013.12.002" target="_blank" rel="noopener">المصدر: <span dir="ltr">Galal &amp; Al-Gamal, 2014</span></a></div>
+    </div>
+    <div class="cov-legend">
+      <span class="lg lg-on">عيادة</span>
+      <span class="lg lg-off">مفيش عيادة</span>
+      <span class="lg lg-plan">وكيل مخطط</span>
+    </div>
+    <div class="cov" id="cov"></div>
+    <p class="cov-note" id="cov-note"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="next-h">
+    <div class="sec-head">
+      <h2 id="next-h">الخطوة اللي تفتح المراكز</h2>
+      <p>لو عايز الوكلاء يشتغلوا فعلاً، دي أول حاجة محتاجة قرار منك.</p>
+    </div>
+    <ol class="steps">
+      <li><b>قرار:</b> أنهي 3 مراكز تبدأ بيها؟ الترتيب بالسكان (من غير سوهاج اللي فيها العيادة): البلينا (601 ألف، 47 كم)، جرجا (549 ألف، 31 كم)، طهطا (521 ألف، 30 كم). أخميم رابعة (504 آلاف) لكنها أقرب مركز (5 كم). ده ترتيب أرقام بس، والقرار ليك.</li>
+      <li><b>تشغيل:</b> كل وكيل مركز يحتاج مصدر بيانات واحد: أرقام الحجز اللي جاية من المركز ده. من غيره الشغل هيبقى كلام.</li>
+      <li><b>قياس:</b> بعد أول شهر، نقارن حجوزات كل مركز بتكلفة الوصول ليه، ونقفل اللي مش بيجيب.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p class="src">
+      السكان: تقديرات CAPMAS لعام 2023 (مجموع المركز والقسم) من تحليل المراكز، ومرجعها
+      <a href="https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9_%D8%B3%D9%88%D9%87%D8%A7%D8%AC" target="_blank" rel="noopener">قائمة مراكز محافظة سوهاج</a>.</p>
+    <p class="src">العيادة: زيارة لسوهاج آخر جمعة من كل شهر — الجاية الجمعة 25 ديسمبر. الأساس المعادي، والمنيا أول خميس من كل شهر.</p>
+    <p class="src"><a href="maadi.html">وكلاء عيادة المعادي ←</a> · <a href="ortho.html">تسعير جراحة العظام ←</a></p>
+    <p class="src" id="built"></p>
+  </footer>
+
+</main>
+
+<div class="sheet-wrap" id="sheet-wrap" hidden>
+  <div class="sheet-bg" id="sheet-bg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="sheet-x" id="sheet-x" type="button" aria-label="اقفل">×</button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script>
+/* لوحة الوكلاء — عيادات د. سيد غربية
+   بيانات المراكز: تقديرات CAPMAS 2023 (مجموع المركز والقسم) من تحليل المراكز، وأعداد فوق 40 تقدير.
+   الفريق: الوكلاء اللي اشتغلوا فعلاً على شغل العيادة، من سجل الشغل. */
+
+const DISTRICTS = [
+  { id:'sohag', name:'سوهاج', pop:898629, o40:190576, km:0, clinic:true },
+  { id:'balyana', name:'البلينا', pop:601589, o40:127582, km:47.2 },
+  { id:'girga', name:'جرجا', pop:549013, o40:116432, km:30.8 },
+  { id:'tahta', name:'طهطا', pop:521131, o40:110519, km:30.1 },
+  { id:'akhmim', name:'أخميم', pop:503797, o40:106842, km:5.4 },
+  { id:'tama', name:'طما', pop:491849, o40:104309, km:46.7 },
+  { id:'darsalam', name:'دار السلام', pop:471398, o40:99971, km:48.7 },
+  { id:'munsha', name:'المنشأة', pop:463206, o40:98234, km:13.3 },
+  { id:'maragha', name:'المراغة', pop:451722, o40:95799, km:18.3 },
+  { id:'juhayna', name:'جهينة الغربية', pop:312706, o40:66317, km:24.4 },
+  { id:'saqolta', name:'ساقلته', pop:237732, o40:50417, km:11.3 },
+  { id:'usayrat', name:'العسيرات', pop:224298, o40:47568, km:22.7 }
+];
+
+const TEAM = [
+  { name:'مصمم السلسلة', job:'فيديو وتصميم', did:'فيلم البراند 45 ثانية + شيت المشاهد', last:'اليوم 5:21 م', state:'live' },
+  { name:'بناء التطبيقات', job:'تطبيقات ويب', did:'تطبيق الحسابات PWA + قفل الشاشة', last:'اليوم 3:52 م', state:'live' },
+  { name:'التسويق', job:'ميديا بايينج ومحتوى', did:'تقرير التسويق الأول + خطة المحتوى', last:'اليوم', state:'live' },
+  { name:'كاتب السكريبت', job:'سكريبت وصوت', did:'سكريبت فيلم الركبة وقائمة المشاهد', last:'أمس', state:'live' },
+  { name:'المحاسب', job:'تحليل مالي', did:'تحليل 4 شهور + خطة 2027', last:'4 ديسمبر', state:'done' },
+  { name:'أبحاث السوق', job:'منافسين وإعلانات', did:'مكتبة إعلانات أورثو + 40 عميل محتمل', last:'4 ديسمبر', state:'done' },
+  { name:'التقارير', job:'عروض ودراسات', did:'دراسة جدوى مستشفى الجيزة', last:'اليوم 2:12 ص', state:'done' },
+  { name:'أدوات العيادة', job:'أدوات تشغيل', did:'أداة تسجيل الحالات الجراحية', last:'3 ديسمبر', state:'done' },
+  { name:'الشراكات', job:'عروض وشراكات', did:'عرض تفاعلي لمنظمة + ملفات رواد الطب', last:'2 ديسمبر', state:'done' },
+  { name:'تطبيق العيادة v2', job:'مواصفات تشغيل', did:'مواصفات الأدوار والطابور وتسجيل الزيارة', last:'على انتظار قرار', state:'hold' }
+];
+
+const STATE_LABEL = { live:'شغال النهارده', done:'سلّم وخلص', hold:'موقوف' };
+const STATE_SHORT = { live:'شغال', done:'سلّم', hold:'موقوف' };
+
+/* ---------------- pixel sprite ---------------- */
+/* 24×18، رسم يدوي بالحروف، كل حرف لون */
+const SPRITE = [
+  '..........................',
+  '..........oooooo..........',
+  '.........ohhhhhho.........',
+  '.........ohssssho.........',
+  '.........ohsksksho........',
+  '.........ohssssho.........',
+  '..........osssso..........',
+  '...........occo...........',
+  '.........occcccco.........',
+  '.......occccccccco........',
+  '...oooooooooooooooooooo...',
+  '...oWWWWWWWWWWWWWWWWWWo...',
+  '...owwwwwwwwwwwwwwwwwwo...',
+  '...owmmmmwwwwwwwwwwwwwo...',
+  '...owmggmwwwwwwwwwwwwwo...',
+  '...owmggmwwwwwwwwwwwwwo...',
+  '...owmmmmwwwwwwwwwwwwwo...',
+  '...oWWWWWWWWWWWWWWWWWWo...',
+  '....oooooooooooooooooo....',
+  '..........................'
+];
+
+const PAL = {
+  lit: { o:'#070b12', h:'#1e2636', s:'#d9a273', c:'#e8b04b', w:'#6f4c2d', W:'#8d6440', m:'#38445c', g:'#7cf0c8', p:'#3f8f6a' },
+  dim: { o:'#080b11', h:'#232b3a', s:'#9c8168', c:'#3d4759', w:'#463526', W:'#54412e', m:'#2a3346', g:'#3a4a63', p:'#2f5445' }
+};
+
+function spriteSvg(lit, cls){
+  const pal = lit ? PAL.lit : PAL.dim;
+  let out = '';
+  for (let y = 0; y < SPRITE.length; y++){
+    const row = SPRITE[y];
+    let x = 0;
+    while (x < row.length){
+      const ch = row[x];
+      if (ch === '.'){ x++; continue; }
+      let n = 1;
+      while (x + n < row.length && row[x + n] === ch) n++;
+      const fill = pal[ch] || '#000';
+      out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${fill}"/>`;
+      x += n;
+    }
+  }
+  return `<svg viewBox="0 0 26 20" shape-rendering="crispEdges" ${cls ? `class="${cls}"` : ''} aria-hidden="true">${out}</svg>`;
+}
+
+/* ---------------- helpers ---------------- */
+const $ = (s) => document.querySelector(s);
+const num = (n) => n.toLocaleString('en-US');
+const TOTAL_POP = DISTRICTS.reduce((a, d) => a + d.pop, 0);
+const MAX_POP = Math.max(...DISTRICTS.map(d => d.pop));
+const CLINIC_COUNT = DISTRICTS.filter(d => d.clinic).length;
+const CLINIC_POP = DISTRICTS.filter(d => d.clinic).reduce((a, d) => a + d.pop, 0);
+const LIVE_TEAM = TEAM.filter(t => t.state === 'live').length;
+
+const byPop = [...DISTRICTS].sort((a, b) => b.pop - a.pop);
+const rankOf = (id) => byPop.findIndex(d => d.id === id) + 1;
+
+/* ---------------- kpis ---------------- */
+function renderKpis(){
+  const pct = ((CLINIC_POP / TOTAL_POP) * 100).toFixed(1);
+  const items = [
+    { v: num(TOTAL_POP), l: 'سكان مراكز سوهاج (2023، تقدير)', cls: '' },
+    { v: `${CLINIC_COUNT} من ${DISTRICTS.length}`, l: 'مراكز فيها عيادة', cls: 'gold' },
+    { v: `${pct}%`, l: 'من سكان المراكز تحت عيادة', cls: 'gold' },
+    { v: String(LIVE_TEAM), l: `وكيل شغال من ${TEAM.length}`, cls: 'mint' }
+  ];
+  $('#kpis').innerHTML = items.map(i =>
+    `<div class="kpi ${i.cls}"><div class="v">${i.v}</div><div class="l">${i.l}</div></div>`
+  ).join('');
+}
+
+/* ---------------- desks ---------------- */
+function renderDesks(){
+  $('#desks-team').innerHTML = TEAM.map((t, i) => `
+    <button class="desk ${t.state === 'live' ? 'on' : ''}" type="button" data-kind="team" data-i="${i}">
+      ${spriteSvg(t.state === 'live')}
+      <span class="nm">${t.name}</span>
+      <span class="mt">${STATE_SHORT[t.state]}</span>
+    </button>`).join('');
+
+  $('#desks-dist').innerHTML = DISTRICTS.map((d) => `
+    <button class="desk desk-sm dim ${d.clinic ? 'on' : ''}" type="button" data-kind="dist" data-id="${d.id}">
+      ${spriteSvg(false)}
+      <span class="nm">${d.name}</span>
+      <span class="mt">${num(d.pop)}</span>
+      ${d.clinic ? '<span class="badge clinic">عيادة</span>' : '<span class="badge plan">مخطط</span>'}
+      <span class="mt2">فوق 40 (تقدير)</span><span class="mt2">${num(d.o40)} · ${d.km} كم</span>
+    </button>`).join('');
+
+  $('#team-count').textContent = `${LIVE_TEAM} شغال · ${TEAM.length} إجمالي`;
+  $('#dist-count').textContent = `${DISTRICTS.length} وكيل مخطط`;
+}
+
+/* ---------------- team list ---------------- */
+function renderTeam(){
+  $('#team-list').innerHTML = TEAM.map(t => `
+    <div class="card">
+      <span class="dot ${t.state}"></span>
+      <div class="body">
+        <div class="row1"><span class="nm">${t.name}</span><span class="st">${STATE_LABEL[t.state]}</span></div>
+        <div class="job">${t.job}</div>
+        <div class="did">${t.did}</div>
+        <div class="last">آخر شغل: ${t.last}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------------- coverage ---------------- */
+function renderCoverage(){
+  const rows = byPop.map(d => {
+    const share = ((d.pop / TOTAL_POP) * 100).toFixed(1);
+    const w = Math.max(6, (d.pop / MAX_POP) * 100);
+    return `
+      <button class="cov-row ${d.clinic ? 'has-clinic' : ''}" type="button" data-kind="dist" data-id="${d.id}">
+        <span class="nm">${rankOf(d.id)}. ${d.name}</span>
+        <span class="pop">${num(d.pop)}</span>
+        <span class="bar"><i style="width:${w}%"></i></span>
+        <span class="tags">
+          <span class="share">${share}% من سكان المراكز</span>
+          <span class="share">فوق 40 (تقدير): ${num(d.o40)} · ${d.km} كم خط مستقيم</span>
+          ${d.clinic ? '<span class="badge clinic">عيادة</span>' : '<span class="badge plan">مفيش عيادة</span>'}
+          <span class="badge plan">وكيل مخطط</span>
+        </span>
+      </button>`;
+  }).join('');
+  $('#cov').innerHTML = rows;
+  $('#cov-note').textContent =
+    `${DISTRICTS.length - CLINIC_COUNT} مركز من ${DISTRICTS.length} مفيش فيهم عيادة ولا وكيل شغال. السكان: تقدير CAPMAS 2023 لمجموع المركز والقسم. أعداد فوق 40 تقدير (نسبة 21.2% للمحافظة على كل مركز). المسافة خط مستقيم من وسط سوهاج، مش مسافة الطريق.`;
+}
+
+/* ---------------- sheet ---------------- */
+function openSheet(html){
+  $('#sheet-body').innerHTML = html;
+  $('#sheet-wrap').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#sheet-x').focus();
+}
+function closeSheet(){
+  $('#sheet-wrap').hidden = true;
+  document.body.style.overflow = '';
+}
+
+function districtSheet(d){
+  const share = ((d.pop / TOTAL_POP) * 100).toFixed(1);
+  openSheet(`
+    <div class="art">${spriteSvg(d.clinic)}</div>
+    <h3>${d.name}</h3>
+    <p class="sub">مركز ${d.name} — ترتيب ${rankOf(d.id)} من ${DISTRICTS.length} في السكان</p>
+    <dl>
+      <dt>السكان (تقدير 2023)</dt><dd>${num(d.pop)} (${share}% من سكان المراكز)</dd>
+      <dt>فوق 40 سنة (تقدير)</dt><dd>${num(d.o40)}، بتطبيق نسبة المحافظة 21.2% على المركز</dd>
+      <dt>البعد عن سوهاج</dt><dd>${d.km} كم خط مستقيم، مش مسافة الطريق</dd>
+      <dt>العيادة</dt><dd>${d.clinic ? 'زيارة آخر جمعة من كل شهر — الجاية الجمعة 25 ديسمبر' : 'مفيش عيادة في المركز'}</dd>
+      <dt>وكيل المركز</dt><dd>مخطط — لسه مش شغال</dd>
+      <dt>المسؤولية المخططة</dt><dd>جذب مرضى الركبة والكتف من المركز لعيادة سوهاج: محتوى بالعامية، ومتابعة الحجز بعد الزيارة</dd>
+      <dt>سلوك الناس وهواياتهم</dt><dd>مفيش بيانات مؤكدة، ومفيش دراسة خاصة بسوهاج</dd>
+    </dl>
+    <div class="note">${d.clinic
+      ? 'المركز الوحيد اللي فيه عيادة. الوكيل بتاعه لسه مش مبني، فالحجز شغال بالطرق العادية.'
+      : 'مفيش وكيل شغال هنا، المكتوب مسؤولية مخططة، مش شغل بيحصل.'}</div>
+  `);
+}
+
+function teamSheet(t){
+  openSheet(`
+    <div class="art">${spriteSvg(t.state === 'live')}</div>
+    <h3>${t.name}</h3>
+    <p class="sub">${t.job} · ${STATE_LABEL[t.state]}</p>
+    <dl>
+      <dt>آخر شغل</dt><dd>${t.last}</dd>
+      <dt>آخر تسليم</dt><dd>${t.did}</dd>
+    </dl>
+    <div class="note">${t.state === 'hold'
+      ? 'متوقف لحد ما تقرر تكمل ولا لأ.'
+      : t.state === 'done'
+        ? 'سلّم شغله وواقف مستني طلب جديد.'
+        : 'شغال على شغل العيادة دلوقتي.'}</div>
+  `);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-kind]');
+  if (btn){
+    if (btn.dataset.kind === 'team') teamSheet(TEAM[Number(btn.dataset.i)]);
+    else districtSheet(DISTRICTS.find(d => d.id === btn.dataset.id));
+    return;
+  }
+  if (e.target.closest('#sheet-x') || e.target.closest('#sheet-bg')) closeSheet();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------------- clock ---------------- */
+function tick(){
+  const now = new Date();
+  const t = now.toLocaleTimeString('ar-EG-u-nu-latn', {
+    timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: true
+  });
+  $('#clock').textContent = `${t} القاهرة`;
+}
+
+/* ---------------- init ---------------- */
+renderKpis();
+renderDesks();
+renderTeam();
+renderCoverage();
+tick();
+setInterval(tick, 30000);
+$('#built').textContent = 'الصفحة دي بتفتح من غير نت بعد أول مرة. مفيش سيرفر ومفيش اشتراك.';
+
+const localHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || localHost)){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+</script>
+</body>
+</html>
